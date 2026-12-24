@@ -1,0 +1,32 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 691f424f-ee1c-4fe9-9f66-c7d5155bcc1c # Competition section
+handle: competitionSections
+maxAuthors: 1
+minAuthors: 1
+name: 'Competition sections'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    refresh: '1'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  13cb326e-26b0-4dd5-9e68-71c5a00a361f: # Belairmodels F2 FR
+    enabledByDefault: true
+    hasUrls: true
+    template: competition-sections/_entry.twig
+    uriFormat: 'competition-sections/{slug}'
+  23d0e6ea-116b-4783-b981-f816d8b3f890: # Belairmodels F2 EN
+    enabledByDefault: true
+    hasUrls: true
+    template: competition-sections/_entry.twig
+    uriFormat: 'competition-sections/{slug}'
+  83df478a-7d0e-445b-846b-86e3894ff9b4: # Belairmodels F2 NL
+    enabledByDefault: true
+    hasUrls: true
+    template: competition-sections/_entry.twig
+    uriFormat: 'competition-sections/{slug}'
+type: channel

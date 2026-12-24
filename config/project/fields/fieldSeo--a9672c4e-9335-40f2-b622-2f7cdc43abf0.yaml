@@ -1,0 +1,46 @@
+columnSuffix: null
+handle: fieldSeo
+instructions: null
+name: Seo
+searchable: false
+settings:
+  description: '{excerpt}'
+  hideSocial: ''
+  robots:
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+    - ''
+  socialImage: ''
+  suffixAsPrefix: null
+  title:
+    -
+      __assoc__:
+        -
+          - key
+          - '1'
+        -
+          - locked
+          - '0'
+        -
+          - template
+          - "{{ 'metaSiteTitle'|t }}"
+    -
+      __assoc__:
+        -
+          - key
+          - '2'
+        -
+          - locked
+          - '0'
+        -
+          - template
+          - '{title}'
+  titleSuffix: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: ether\seo\fields\SeoField
+warning: null

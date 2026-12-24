@@ -1,0 +1,234 @@
+{% import "_macros/_buttons.twig" as macros %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+
+{% if block.slides is not empty %}
+
+    {# ==================================================
+       SLIDER CONFIGURATION
+       ================================================== #}
+
+    {# Height: small / medium / large #}
+    {% set slideHeight = block.sliderHeight ?? 'small' %}
+
+    {# Image overlay: true / false #}
+    {% set showOverlay = false %}
+    {% set showOverlay = block.sliderOverlay == 'yes' %}
+
+    {# Height classes #}
+    {% set heightClasses = {
+        'small': 'h-600px md-h-500px sm-h-400px',
+        'medium': 'h-750px md-h-600px sm-h-500px',
+        'large': 'full-screen md-h-600px sm-h-500px'
+    } %}
+
+    {% set heightClass = heightClasses[slideHeight] ?? heightClasses['large'] %}
+
+    {# Slide count #}
+    {% set slideCount = block.slides|length %}
+    {% set hasMultipleSlides = slideCount > 1 %}
+
+
+    {# ==================================================
+       SLIDER
+       ================================================== #}
+
+    <section class="section-dark p-0 bg-dark-gray">
+
+        <div class="swiper lg-no-parallax {{ hasMultipleSlides ? 'magic-cursor' : '' }} {{ heightClass }} ipad-top-space-margin swiper-light-pagination"
+
+             data-slider-options='{
+                "slidesPerView": 1,
+                "loop": {{ hasMultipleSlides ? "true" : "false" }},
+                "allowTouchMove": {{ hasMultipleSlides ? "true" : "false" }},
+                "parallax": {{ hasMultipleSlides ? "true" : "false" }},
+                "speed": {{ hasMultipleSlides ? "1000" : "0" }},
+                "pagination": {
+                    "el": ".swiper-pagination-bullets",
+                    "clickable": true
+                },
+                "navigation": {
+                    "nextEl": ".slider-one-slide-next-1",
+                    "prevEl": ".slider-one-slide-prev-1"
+                },
+                "autoplay": {{ hasMultipleSlides ? '{"delay":4000,"disableOnInteraction":false}' : "false" }},
+                "keyboard": {
+                    "enabled": {{ hasMultipleSlides ? "true" : "false" }},
+                    "onlyInViewport": true
+                },
+                "effect": "slide"
+             }'>
+
+            <div class="swiper-wrapper">
+
+                {% for slide in block.slides %}
+
+                    {% set image = slide.image.one() %}
+
+                    {% set rowClass = 'row align-items-center h-100' %}
+                    {% set colClass = 'col-xl-7 col-lg-8 col-md-10 text-center' %}
+
+
+                    {# ------------------------------------------
+                       TEXT ALIGNMENT
+                       ------------------------------------------ #}
+
+                    {% set align = slide.textAlign %}
+
+                    {% if align == 'left' %}
+
+                        {% set colClass = colClass ~ ' position-relative text-md-start' %}
+
+                    {% elseif align == 'right' %}
+
+                        {% set colClass = colClass ~ ' ms-auto text-md-end' %}
+
+                    {% elseif align == 'center' %}
+
+                        {% set rowClass = rowClass ~ ' justify-content-center' %}
+                        {% set colClass = colClass ~ ' text-center' %}
+
+                    {% else %}
+
+                        {% set colClass = colClass ~ ' position-relative text-md-start' %}
+
+                    {% endif %}
+
+
+                    {# ------------------------------------------
+                       TEXT COLOR
+                       ------------------------------------------ #}
+
+                    {% if slide.textColor == 'white' %}
+
+                        {% set colClass = colClass ~ ' text-white' %}
+
+                    {% elseif slide.textColor == 'black' %}
+
+                        {% set colClass = colClass ~ ' text-black' %}
+
+                    {% elseif slide.textColor == 'light' %}
+
+                        {% set colClass = colClass ~ ' text-light' %}
+
+                    {% elseif slide.textColor == 'dark' %}
+
+                        {% set colClass = colClass ~ ' text-dark' %}
+
+                    {% else %}
+
+                        {% set colClass = colClass ~ ' text-white' %}
+
+                    {% endif %}
+
+
+                    <!-- start slider item -->
+
+                    <div class="swiper-slide overflow-hidden">
+
+                        <div class="cover-background position-absolute top-0 start-0 w-100 h-100"
+
+                                {% if hasMultipleSlides %}
+                                    data-swiper-parallax="500"
+                                {% endif %}
+
+                             style="background-image:url('{{ image ? image.getUrl() : 'https://placehold.co/1920x1100' }}');">
+
+
+                            {# ------------------------------------------
+                               OPTIONAL IMAGE OVERLAY
+                               ------------------------------------------ #}
+
+                            {% if showOverlay %}
+
+                                <div class="opacity-light bg-gradient-sherpa-blue-black"></div>
+
+                            {% endif %}
+
+
+                            {# ------------------------------------------
+                               SLIDE CONTENT
+                               ------------------------------------------ #}
+
+                            <div class="container h-100"
+
+                                    {% if hasMultipleSlides %}
+                                data-swiper-parallax="-500"
+                                    {% endif %}>
+
+                                <div class="{{ rowClass }}">
+
+                                    <div class="{{ colClass }}"
+
+                                         data-anime='{ "el": "childs", "translateX": [100, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+
+
+                                        {# Tagline #}
+
+                                        {% if slide.tagline is not empty %}
+
+                                            <div>
+                                                <span class="fs-20 opacity-6 mb-25px sm-mb-15px d-inline-block fw-300">
+                                                    {{ slide.tagline }}
+                                                </span>
+                                            </div>
+
+                                        {% endif %}
+
+
+                                        {# Heading #}
+
+                                        {% if slide.heading is not empty %}
+
+                                            <h1 class="alt-font w-100 xl-w-100 text-shadow-double-large ls-minus-2px fw-600">
+                                                {{ slide.heading }}
+                                            </h1>
+
+                                        {% endif %}
+
+
+                                        {# Buttons #}
+
+                                        {% if slide.buttons is not empty and slide.buttons|length > 0 %}
+
+                                            <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2 mt-3">
+                                                {{ macros.render(slide.buttons, size='large') }}
+                                            </div>
+
+                                        {% endif %}
+
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- end slider item -->
+
+                {% endfor %}
+
+            </div>
+
+
+            {# ------------------------------------------
+               PAGINATION: MULTIPLE SLIDES ONLY
+               ------------------------------------------ #}
+
+            {% if hasMultipleSlides %}
+
+                <div class="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets"></div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+{% endif %}
+
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

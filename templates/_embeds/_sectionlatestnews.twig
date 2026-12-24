@@ -1,0 +1,102 @@
+{# Map padding values to Bootstrap classes #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-toppage pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Inline style for background color if set #}
+{% set bgStyle = block.sectionBgColor is not empty ? 'style="background-color:' ~ block.sectionBgColor ~ ';"' : '' %}
+
+{# Default badge classes #}
+{% set badgeBg = "bg-solitude-blue text-base-color" %}
+
+{# Override if section background color is #eef2fc #}
+{% if block.sectionBgColor == "#eef2fc" %}
+    {% set badgeBg = "bg-base-color text-white" %}
+{% endif %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+{# Fetch the 4 latest news entries ordered by editionDate desc #}
+{# exclude current entry if we are on a news detail page #}
+{% set currentId = entry is defined ? entry.id : null %}
+
+{% set latestNews = craft.entries()
+    .section('news')
+    .orderBy('editionDate desc')
+    .limit(4)
+    .id(currentId ? ['not', currentId] : null)
+    .all()
+%}
+
+<section class="position-relative overflow-hidden {{ paddingClass }}" {{ bgStyle|raw }}>
+    <div class="separator-line-9px position-absolute top-0px right-0px" data-bottom-top="width: 15%" data-center-top="width: 50%;"></div>
+    <div class="container">
+        <div class="row justify-content-center mb-2">
+            <div class="col-xl-7 col-lg-9 col-md-10 text-center">
+
+                {# Display badge only if it exists #}
+                {% if block.badge is not empty %}
+                    <span class="{{ badgeBg }} text-uppercase fs-13 ps-25px pe-25px alt-font fw-600 lh-40 sm-lh-55 border-radius-100px d-inline-block mb-25px"
+                          data-anime='{ "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                {{ block.badge }}
+            </span>
+                {% endif %}
+
+                {# Display heading only if it exists #}
+                {% if block.heading is not empty %}
+                    <h3 class="alt-font text-dark-gray fw-600 ls-minus-1px"
+                        data-anime='{ "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                        {{ block.heading }}
+                    </h3>
+                {% endif %}
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 px-md-0">
+                <ul class="blog-classic blog-wrapper grid-loading grid grid-4col xl-grid-4col lg-grid-3col md-grid-2col sm-grid-2col xs-grid-1col gutter-extra-large" data-anime='{ "el": "childs", "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                    <li class="grid-sizer"></li>
+
+                    {# Loop through latest news #}
+                    {% for newsItem in latestNews %}
+                        {% set newsThumbnail = newsItem.thumbnail.one() %}
+                        <!-- start blog item -->
+                        <li class="grid-item">
+                            <div class="card bg-transparent border-0 h-100">
+                                <div class="blog-image position-relative overflow-hidden belair-image">
+                                    <a href="{{ newsItem.url }}">
+                                        {% if newsThumbnail %}
+                                            <img src="{{ newsThumbnail.getUrl('newsThumbnail') }}" alt="{{ newsThumbnail.title }}">
+                                        {% else %}
+                                            <img src="https://placehold.co/600x430" alt="">
+                                        {% endif %}
+                                    </a>
+                                </div>
+                                <div class="card-body px-0 pb-30px pt-15px xs-pb-15px">
+                                    <span class="fs-14 text-uppercase mb-5px d-block">
+                                        {# Display edition date based on site language #}
+                                        <a href="{{ newsItem.url }}" class="blog-date">
+                                            {% if craft.app.language starts with 'fr' %}
+                                                <i class="bi bi-calendar"></i> {{ newsItem.editionDate|date('d/m/Y', locale='fr') }} <i class="bi bi-clock"></i> {{ newsItem.editionDate|date('h:i', locale='fr') }}
+                                            {% else %}
+                                                <i class="bi bi-calendar"></i> {{ newsItem.editionDate|date('m/d/Y', locale='nl') }} <i class="bi bi-clock"></i> {{ newsItem.editionDate|date('h:i', locale='nl') }}
+                                            {% endif %}
+                                        </a>
+                                    </span>
+                                    <a href="{{ newsItem.url }}" class="card-title mb-0 fw-500 fs-18 lh-30 text-dark-gray d-inline-block">
+                                        {{ newsItem.title }}
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                        <!-- end blog item -->
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

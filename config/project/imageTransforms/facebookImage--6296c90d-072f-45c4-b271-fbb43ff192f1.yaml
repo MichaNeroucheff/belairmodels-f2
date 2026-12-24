@@ -1,0 +1,11 @@
+fill: null
+format: null
+handle: facebookImage
+height: 630
+interlace: none
+mode: crop
+name: 'Facebook image'
+position: center-center
+quality: null
+upscale: true
+width: 1200

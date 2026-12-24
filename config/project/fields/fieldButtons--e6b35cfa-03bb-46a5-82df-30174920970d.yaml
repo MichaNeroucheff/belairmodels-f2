@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: fieldButtons
+instructions: null
+name: Buttons
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 6c92f1f8-2920-42f3-afb1-70e700516178 # Button
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: 2
+  minEntries: null
+  pageSize: 50
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: cards
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

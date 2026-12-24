@@ -1,0 +1,168 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  6aad13c9-aa85-42c7-955e-0d5373ca8054:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2025-10-02T18:21:15+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: ca517f3c-46cc-4c58-990e-df6509da379b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-02T18:49:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7049e907-2edf-492c-beaa-c445a1bc0c3d # Date time
+            handle: editionDate
+            instructions: null
+            label: "Date d'édition"
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0f63734a-8a7e-43c5-82db-83ef34732bc2
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-02T18:49:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 356069a8-6d0a-4d92-9bdc-f654e0fe6318 # Image
+            handle: thumbnail
+            instructions: null
+            label: 'News thumbnail'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d4ced35d-03c8-4e49-bb0c-77a6b18b8613
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-02T19:12:18+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: heading
+            instructions: null
+            label: 'News heading'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 516a6b0f-649e-4e70-befb-b248dc3b4370
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-02T19:26:53+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d0bde56c-6795-4c8c-8303-0c4ebc847a86 # Plain text lbr
+            handle: excerpt
+            instructions: null
+            label: 'News excerpt'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 28f5a1b1-d947-4e76-baed-5f628e3ea3cf
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: e2643ec5-106d-4c1e-aaf6-78f804e63db5
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-10-02T18:23:10+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 28b44547-5e68-4109-a275-68bce217a164 # Content Block News
+            handle: contentBlock
+            instructions: null
+            label: 'Content block'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7a7f0d3b-448e-4efb-ae12-8a435422330b
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: e01c9a3f-0708-4553-8c24-36970047cfe8
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-10-26T13:24:16+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a9672c4e-9335-40f2-b622-2f7cdc43abf0 # Seo
+            handle: seoMetas
+            instructions: null
+            label: 'SEO Metas Tags'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 574453b5-f2d5-41f2-9df8-8fe4fe4b5f34
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: 29329844-06ee-43cf-936d-a72e6e526d2b
+        userCondition: null
+    thumbFieldKey: null
+handle: news
+hasTitleField: true
+icon: null
+name: News
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

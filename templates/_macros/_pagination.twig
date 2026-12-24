@@ -1,0 +1,43 @@
+{# templates/_macros/_pagination.twig #}
+{% macro render(page, perPage, totalEntries, baseUrl) %}
+    {% set totalPages = (totalEntries / perPage)|round(0, 'ceil') %}
+
+    {% if totalPages > 1 %}
+        <ul class="pagination pagination-style-01 fs-13 fw-500 mb-0"
+            data-anime='{ "translate": [0, 0], "opacity": [0,1], "duration": 600, "delay": 100, "staggervalue": 150, "easing": "easeOutQuad" }'>
+
+            {# Previous button #}
+            <li class="page-item {% if page <= 1 %}disabled{% endif %}">
+                {% if page > 1 %}
+                    <a class="page-link" href="{{ baseUrl }}?page={{ page - 1 }}">
+                        <i class="feather icon-feather-arrow-left fs-18 d-xs-none"></i>
+                    </a>
+                {% else %}
+                    <span class="page-link"><i class="feather icon-feather-arrow-left fs-18 d-xs-none"></i></span>
+                {% endif %}
+            </li>
+
+            {# Page numbers #}
+            {% for i in 1..totalPages %}
+                <li class="page-item {% if i == page %}active{% endif %}">
+                    {% if i == page %}
+                        <span class="page-link">{{ i }}</span>
+                    {% else %}
+                        <a class="page-link" href="{{ baseUrl }}?page={{ i }}">{{ i }}</a>
+                    {% endif %}
+                </li>
+            {% endfor %}
+
+            {# Next button #}
+            <li class="page-item {% if page >= totalPages %}disabled{% endif %}">
+                {% if page < totalPages %}
+                    <a class="page-link" href="{{ baseUrl }}?page={{ page + 1 }}">
+                        <i class="feather icon-feather-arrow-right fs-18 d-xs-none"></i>
+                    </a>
+                {% else %}
+                    <span class="page-link"><i class="feather icon-feather-arrow-right fs-18 d-xs-none"></i></span>
+                {% endif %}
+            </li>
+        </ul>
+    {% endif %}
+{% endmacro %}

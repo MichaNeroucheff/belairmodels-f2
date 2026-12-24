@@ -1,0 +1,34 @@
+{# macros/_buttons.twig #}
+{% macro render(buttons, size='small', marginTop='mt-0') %}
+    <div class="d-flex flex-wrap align-items-start gap-2 {{ marginTop }}">
+        {% for button in buttons %}
+            {% set link = button.buttonLink %}
+            {% if link and link.url %}
+                {# Button background color based on selected style #}
+                {% set bgColor =
+                    button.buttonClass == 'primary' ? 'btn-base-color' :
+                    button.buttonClass == 'white' ? 'btn-white' :
+                    button.buttonClass == 'black' ? 'btn-black' :
+                    button.buttonClass == 'trPrimary' ? 'btn-transparent-base-color' :
+                    button.buttonClass == 'trWhite' ? 'btn-transparent-white' :
+                    button.buttonClass == 'trGray' ? 'btn-transparent-dark-gray' :
+                    button.buttonClass == 'trBlack' ? 'btn-transparent-black' :
+                    'btn-base-color' %}
+
+                {# Button size mapping based on your custom system #}
+                {% set sizeClass =
+                    size == 'extra-large' ? 'btn-extra-large' :
+                    size == 'large' ? 'btn-large' :
+                    size == 'medium' ? 'btn-medium' :
+                    size == 'very-small' ? 'btn-very-small' :
+                    'btn-small' %}
+
+                <a href="{{ link.url }}"
+                   target="{{ link.target }}"
+                   class="btn {{ bgColor }} {{ sizeClass }} btn-round-edge">
+                    {{ link.label ?? 'see more' }}
+                </a>
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endmacro %}

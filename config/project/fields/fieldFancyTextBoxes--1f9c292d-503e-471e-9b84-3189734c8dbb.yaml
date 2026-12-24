@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: fieldFancyTextBoxes
+instructions: null
+name: 'Fancy text Boxes'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - d1cba8ff-3892-4bae-8a0d-aff06a04d1eb # Fancy text box
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: 50
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: cards
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

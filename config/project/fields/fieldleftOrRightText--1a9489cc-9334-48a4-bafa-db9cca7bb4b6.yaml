@@ -1,0 +1,40 @@
+columnSuffix: null
+handle: fieldleftOrRightText
+instructions: null
+name: 'Left or Right text'
+searchable: false
+settings:
+  customOptions: false
+  iconsOnly: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'Text left'
+        -
+          - value
+          - textLeft
+        -
+          - icon
+          - objects-align-right
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Text right'
+        -
+          - value
+          - textRight
+        -
+          - icon
+          - objects-align-left
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\ButtonGroup

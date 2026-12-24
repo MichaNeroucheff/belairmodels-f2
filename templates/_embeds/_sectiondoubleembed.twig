@@ -1,0 +1,60 @@
+{# Map padding values to Bootstrap classes #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-toppage pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Inline style for background color if set #}
+{% set bgStyle = block.sectionBgColor is not empty ? 'style="background-color:' ~ block.sectionBgColor ~ ';"' : '' %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+<section class="{{ paddingClass }} overflow-hidden" {{ bgStyle|raw }}>
+    <div class="container">
+        {# Heading (optional) #}
+        {% if block.heading %}
+            <h3 class="alt-font text-dark-gray fw-600 ls-minus-1px mb-5 text-center"
+                data-anime='{ "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                {{ block.heading }}
+            </h3>
+        {% endif %}
+
+        {# Two-column layout: embed + body left/right #}
+        <div class="row g-5 align-items-start position-relative z-index-1">
+            {# Left column #}
+            <div class="col-12 col-lg-6">
+                {% if block.embedLeft.render is defined %}
+                    <div class="position-relative overflow-hidden border-radius-6px mb-4">
+                        <div class="ratio ratio-16x9 w-100">
+                            {{ block.embedLeft.render|raw }}
+                        </div>
+                    </div>
+                {% endif %}
+                {% if block.bodyLeft %}
+                    <div class="rich-text">
+                        {{ block.bodyLeft|raw }}
+                    </div>
+                {% endif %}
+            </div>
+
+            {# Right column #}
+            <div class="col-12 col-lg-6">
+                {% if block.embedRight.render is defined %}
+                    <div class="position-relative overflow-hidden border-radius-6px mb-4">
+                        <div class="ratio ratio-16x9 w-100">
+                            {{ block.embedRight.render|raw }}
+                        </div>
+                    </div>
+                {% endif %}
+                {% if block.bodyRight %}
+                    <div class="rich-text">
+                        {{ block.bodyRight|raw }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

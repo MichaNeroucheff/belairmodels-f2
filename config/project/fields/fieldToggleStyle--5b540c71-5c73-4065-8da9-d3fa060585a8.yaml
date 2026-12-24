@@ -1,0 +1,40 @@
+columnSuffix: null
+handle: fieldToggleStyle
+instructions: null
+name: 'Toggle style'
+searchable: false
+settings:
+  customOptions: false
+  iconsOnly: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'In a box'
+        -
+          - value
+          - inBox
+        -
+          - icon
+          - border-outer
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'No box'
+        -
+          - value
+          - noBox
+        -
+          - icon
+          - border-none
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\ButtonGroup

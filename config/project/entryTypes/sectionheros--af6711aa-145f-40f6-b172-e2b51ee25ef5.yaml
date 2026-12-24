@@ -1,0 +1,128 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  70dfcb85-39c1-43b5-bfcc-7469eb8d3ae2:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2025-11-11T12:42:47+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 9ca52801-ecc2-421c-8aa3-1f5f9fcd5ac6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-11-11T12:49:31+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: heading
+            instructions: null
+            label: Heading
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9b734a83-4c95-4f59-983d-8fb93112ff8e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-11-11T12:49:31+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7395c2a7-8086-40ba-a6bb-57b144573555 # Heros
+            handle: heros
+            instructions: null
+            label: Heros
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 471f8f44-b509-4928-bb73-9857f72062a7
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: eb34b6ec-32f5-430a-966c-cc41df6e97f2
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-11-11T12:49:31+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7a2366d4-5aa7-4bc7-bc8e-e8295330a7a3 # Section padding
+            handle: sectionPadding
+            instructions: null
+            label: 'Section padding'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ec70460f-21bc-49f0-b1d0-c1776f5cace0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-11-11T12:49:31+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 87b56bd4-39f6-4323-940c-20ca89677382 # Section bg color
+            handle: sectionBgColor
+            instructions: null
+            label: 'Section bg color'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: addf5141-f0c6-49ec-95c4-20d736d777c0
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'More settings'
+        uid: 2c8e46e2-71e4-4d36-8e59-6d84c4916f6e
+        userCondition: null
+    thumbFieldKey: null
+handle: sectionheros
+hasTitleField: true
+icon: mask
+name: 'Section heros'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

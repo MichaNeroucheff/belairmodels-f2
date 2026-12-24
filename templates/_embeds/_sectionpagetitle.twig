@@ -1,0 +1,43 @@
+
+{% set image = block.imageBanner.one() %}
+{% set bannerHeight = block.bannerHeight ?? 'large' %}
+
+{% if block.textColor == 'white' %}
+
+    {% set textColor = ' text-white' %}
+
+{% elseif block.textColor == 'black' %}
+
+    {% set textColor = ' text-black' %}
+
+{% elseif block.textColor == 'light' %}
+
+    {% set textColor = ' text-light' %}
+
+{% elseif block.textColor == 'dark' %}
+
+    {% set colClass =' text-dark' %}
+
+{% else %}
+
+    {% set textColor = ' text-white' %}
+
+{% endif %}
+
+<section
+        class="page-title-big-typography ipad-top-space-margin banner-{{ bannerHeight }}"
+        data-parallax-background-ratio="0.5"
+        {% if image %}
+            style="background-image: url('{{ image.getUrl() }}');"
+        {% endif %}
+>
+    <div class="container h-100 d-flex flex-column justify-content-center">
+        <div class="row align-items-center justify-content-center">
+            <div class="col-12 position-relative text-center page-title-extra-large">
+                <h1 class="m-0 {{ textColor }} text-shadow-double-large fw-500 ls-minus-3px xs-ls-minus-2px">
+                    {{ block.heading }}
+                </h1>
+            </div>
+        </div>
+    </div>
+</section>

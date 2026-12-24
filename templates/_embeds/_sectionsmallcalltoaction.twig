@@ -1,0 +1,30 @@
+{# Map padding values to Bootstrap classes #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-10 pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Inline style for background color if set #}
+{% set bgStyle = block.sectionBgColor is not empty ? 'style="background-color:' ~ block.sectionBgColor ~ ';"' : '' %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+<section class="{{ paddingClass }}" {{ bgStyle|raw }}>
+    <div class="container">
+        <div class="row align-items-center text-center text-md-start">
+            <div class="col sm-mb-20px appear anime-complete" data-anime="{ &quot;translateX&quot;: [-30, 0], &quot;opacity&quot;: [0,1], &quot;duration&quot;: 600, &quot;delay&quot;: 100, &quot;staggervalue&quot;: 300, &quot;easing&quot;: &quot;easeOutQuad&quot; }" style="" staggervalue="300" easing="easeOutQuad">
+                <h4 class="alt-font text-dark-gray fw-600 ls-minus-2px m-0">{{ block.heading }}</h4>
+            </div>
+            <div class="col-12 col-md-auto appear anime-complete" data-anime="{ &quot;translateX&quot;: [30, 0], &quot;opacity&quot;: [0,1], &quot;duration&quot;: 600, &quot;delay&quot;: 100, &quot;staggervalue&quot;: 300, &quot;easing&quot;: &quot;easeOutQuad&quot; }" style="" staggervalue="300" easing="easeOutQuad">
+                <a href="{{ block.buttonlink.url }}" target="{{ block.buttonlink.target }}" class="btn btn-large btn-dark-gray btn-round-edge left-icon">
+                    {%  if block.buttonIcon is not empty %}
+                    <i class="fa-solid fa-{{ block.buttonIcon }}"></i>
+                    {% endif %}{{ block.buttonlink.label }}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

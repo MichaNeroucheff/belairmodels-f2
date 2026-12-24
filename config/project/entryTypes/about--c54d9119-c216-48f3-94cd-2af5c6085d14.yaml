@@ -1,0 +1,94 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  cce1f0e4-358f-41f7-a409-66de242a2cc7:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2025-10-01T16:41:33+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 760fbed2-cd54-4d68-8e4d-1dcd5eacf701
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-01T16:42:59+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f039ccd6-ba76-4745-ba2e-fafeca372d6d # Content Block About
+            handle: contentBlock
+            instructions: null
+            label: contentBlock
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c967e021-582d-4323-aae3-e4c00792f492
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: dcdaf6cf-6c33-4ef3-ba92-126b56fa17e5
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-10-04T06:08:52+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a9672c4e-9335-40f2-b622-2f7cdc43abf0 # Seo
+            handle: seoMetas
+            instructions: null
+            label: 'SEO Metas tags'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c80bfa94-b173-45e8-b351-dfd28248c331
+            userCondition: null
+            warning: null
+            width: 100
+        name: SEO
+        uid: 455c489c-2b83-4f9c-93b9-fdd7574a9b0f
+        userCondition: null
+    thumbFieldKey: null
+handle: about
+hasTitleField: true
+icon: null
+name: About
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

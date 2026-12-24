@@ -1,0 +1,185 @@
+{% extends "_layouts/base" %}
+
+{% block content %}
+    {# On garde entry.heading et entry.body comme demandé #}
+    
+    <!-- start hero section -->
+    <section class="page-title-big-typography ipad-top-space-margin banner-large bg-dark-gray" 
+             style="background-image: url('https://belairmodels.ams3.digitaloceanspaces.com/general/backgrounds/background-cta-3.png');"
+             data-parallax-background-ratio="0.5">
+        <div class="opacity-extra-medium bg-dark-slate-blue"></div>
+        <div class="container h-100">
+            <div class="row align-items-end h-100">
+                <div class="col-xl-8 col-lg-10 position-relative pb-10 sm-pb-5">
+                    <div class="d-flex gap-2 mb-20px flex-wrap">
+                        {% for section in entry.competitionSections.all() %}
+                            <span class="border border-color-transparent-white-light border-radius-30px px-3 py-1 text-white fs-11 text-uppercase">{{ section.title }}</span>
+                        {% endfor %}
+                    </div>
+                    <h1 class="alt-font w-100 xl-w-100 text-shadow-double-large ls-minus-2px fw-600 text-white">{{ entry.heading ?? entry.title }}</h1>
+                    <p class="fs-20 opacity-6 mb-25px sm-mb-15px d-inline-block fw-300">{{ entry.excerpt }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end hero section -->
+
+    <!-- start section - meta info -->
+    <section class="overlap-section p-0">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="bg-white box-shadow-extra-large border-radius-14px p-4 d-flex flex-wrap justify-content-between gap-4">
+                        <!-- Date -->
+                        <div class="flex-fill">
+                            <div class="text-medium-gray fs-10 text-uppercase ls-1px mb-1">{{ 'Date'|t }}</div>
+                            <div class="text-dark-gray fw-800 fs-15">
+                                {% if entry.dateStart and entry.dateEnd %}
+                                    {% if entry.dateStart|date('Y-m-d') == entry.dateEnd|date('Y-m-d') %}
+                                        {{ entry.dateStart|date('d F Y G\\h') }} - {{ entry.dateEnd|date('G\\h') }}
+                                    {% else %}
+                                        {{ entry.dateStart|date('d F Y G\\h') }} / {{ entry.dateEnd|date('d F G\\h') }}
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+                        <!-- Location -->
+                        <div class="flex-fill">
+                            <div class="text-medium-gray fs-10 text-uppercase ls-1px mb-1">{{ 'Location'|t }}</div>
+                            <div class="text-dark-gray fw-800 fs-15">{{ entry.locality }}{% if entry.locality and entry.country %}, {% endif %}{{ entry.country }}</div>
+                        </div>
+                        <!-- Discipline -->
+                        <div class="flex-fill">
+                            <div class="text-medium-gray fs-10 text-uppercase ls-1px mb-1">{{ 'Discipline'|t }}</div>
+                            <div class="text-dark-gray fw-800 fs-15">
+                                {% for section in entry.competitionSections.all() %}
+                                    {{ section.title }}{% if not loop.last %}, {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <!-- Status -->
+                        <div class="flex-fill">
+                            <div class="text-medium-gray fs-10 text-uppercase ls-1px mb-1">{{ 'Status'|t }}</div>
+                            <div class="text-dark-gray fw-800 fs-15">{{ entry.eventStatus|t }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end section - meta info -->
+
+    <!-- start main content section -->
+    <section class="py-10 sm-py-7">
+        <div class="container">
+            <div class="row">
+                <!-- left content -->
+                <div class="col-lg-8 pe-5 md-pe-15px md-mb-50px">
+                    <div class="mb-5">
+                        <h3 class="alt-font fw-600 text-dark-gray">{{ 'Overview'|t }}</h3>
+                        {{ entry.body }}
+                    </div>
+
+                    <div>
+                        <h3 class="alt-font fw-600 text-dark-gray">{{ 'Where It Happens'|t }}</h3>
+                        <p>
+                            {% if entry.locationName %}
+                            <b>{{ entry.locationName }}</b></br>
+                            {% endif %}
+                            {{ entry.addressLine1 }}</br>
+                            {% if entry.addressLine2 %}}
+                            {{ entry.addressLine2 }}</br>
+                            {% endif %}
+                            {{ entry.postalCode }} {{entry.locality }} - {{ entry.country }}
+                        </p>
+                        <div class="col-12 position-relative">
+                            <div id="map" class="map h-500px border-radius-12px shadow overflow-hidden"></div>
+
+                            {# Map type toggle button #}
+                            <button id="btnToggleMapType"
+                                    class="btn position-absolute d-flex align-items-center justify-content-center"
+                                    style="top: 12px; right: 10px; border: none; border-radius: 50%; width: 40px; height: 40px; z-index: 10; background-color: #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.25); cursor: pointer; padding: 0;">
+                                <i class="bi bi-eye" style="font-size: 24px; color: #6c757d; line-height: 1; display: flex; align-items: center; justify-content: center; position: relative; right: 2px;"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    {% set fullAddress = [
+                        entry.locationName,
+                        entry.addressLine1,
+                        entry.addressLine2,
+                        entry.postalCode ~ ' ' ~ entry.locality,
+                        entry.country
+                    ]|filter(v => v is not empty)|join(', ') %}
+
+                    {% set markers = [{
+                        "lat": entry.latitude,
+                        "lng": entry.longitude,
+                        "title": entry.locationName ?: entry.title,
+                        "address": fullAddress,
+                        "image": "https://cdn-icons-png.flaticon.com/512/684/684908.png"
+                    }] %}
+
+                    <script>
+                        window.googleApiKey = "{{ getenv('GOOGLE_MAPS_API_KEY') }}";
+                        window.mapMarkers = {{ markers|json_encode|raw }};
+                        window.mapCenter = { lat: {{ entry.latitude ?: 0 }}, lng: {{ entry.longitude ?: 0 }} };
+                        window.mapZoom = 15;
+                    </script>
+                    <script src="/js/map-init.js" defer></script>
+                </div>
+
+                <!-- right sidebar -->
+                <aside class="col-lg-4">
+                    <div class="bg-very-light-gray border-radius-14px p-30px mb-30px">
+                        <h3 class="text-dark-gray fw-700 fs-19 mb-25px">{{ 'Practical Information'|t }}</h3>
+                        <div class="d-flex justify-content-between border-bottom border-color-extra-medium-gray py-2 fs-13">
+                            <span class="text-medium-gray">{{ 'Organizer'|t }}</span>
+                            <strong class="text-dark-gray text-end">{{ entry.organizer }}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom border-color-extra-medium-gray py-2 fs-13">
+                            <span class="text-medium-gray">{{ 'Email'|t }}</span>
+                            <strong class="text-dark-gray text-end">{{ entry.contactEmail }}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom border-color-extra-medium-gray py-2 fs-13">
+                            <span class="text-medium-gray">{{ 'Phone'|t }}</span>
+                            <strong class="text-dark-gray text-end">{{ entry.contactPhone }}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom border-color-extra-medium-gray py-2 fs-13">
+                            <span class="text-medium-gray">{{ 'Discipline'|t }}</span>
+                            <strong class="text-dark-gray text-end">
+                                {% for section in entry.competitionSections.all() %}
+                                    {{ section.title }}{% if not loop.last %}, {% endif %}
+                                {% endfor %}
+                            </strong>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom border-color-extra-medium-gray py-2 fs-13">
+                            <span class="text-medium-gray">{{ 'Type'|t }}</span>
+                            <strong class="text-dark-gray text-end">{{ entry.eventType|t }}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between py-2 fs-13">
+                            <span class="text-medium-gray">{{ 'Status'|t }}</span>
+                            <strong class="text-dark-gray text-end">{{ entry.eventStatus|t }}</strong>
+                        </div>
+                        {% if entry.informationUrl %}
+                        <a href="{{ entry.informationUrl }}" target="_blank" class="btn btn-base-color btn-very-small btn-round-edge w-100">
+                            {{ 'More informations'|t }}
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    <div class="bg-very-light-gray border-radius-14px p-30px">
+                        <h3 class="text-dark-gray fw-700 fs-19 mb-20px">{{ 'Questions?'|t }}</h3>
+                        <p class="fs-13 text-medium-gray lh-22 mb-15px">{{ 'Contact the event organizer for more information.'|t }}</p>
+                        <a href="mailto:{{ entry.contactEmail }}" class="more-link">
+                            {{ 'Contact organizer'|t }}
+                            <span class="link-arrow">↗</span>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+    <!-- end main content section -->
+
+{% endblock %}

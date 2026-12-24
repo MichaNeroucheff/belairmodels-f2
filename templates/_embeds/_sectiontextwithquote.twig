@@ -1,0 +1,161 @@
+
+{% import "_macros/_buttons.twig" as buttonMacros %}
+{% import _self as sectionMacros %}
+
+{# ==========================================================
+   VARIABLES
+========================================================== #}
+
+{# Section padding #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-toppage pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Section background #}
+{% set bgStyle = block.sectionBgColor is not empty
+    ? 'style="background-color:' ~ block.sectionBgColor ~ ';"'
+    : ''
+%}
+
+{# Quote position #}
+{% set quotePosition = block.quotePosition ?? 'right' %}
+
+
+{# ==========================================================
+   TEXT COLUMN MACRO
+========================================================== #}
+
+{% macro renderTextColumn(block, orderMobile=1, orderDesktop=1, offsetClass='') %}
+
+    <div class="col-xl-5 col-lg-6 col-md-9 {{ offsetClass }}
+                order-{{ orderMobile }} order-lg-{{ orderDesktop }}
+                text-center text-lg-start md-mb-30px"
+         data-anime='{ "el": "childs", "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+
+        {# Badge #}
+        {% if block.badge %}
+            <div class="eyebrow">
+                {{ block.badge }}
+            </div>
+        {% endif %}
+
+        {# Heading #}
+        {% if block.heading is not empty %}
+            <h3 class="alt-font text-dark-gray fw-600 ls-minus-1px mb-20px">
+                {{ block.heading }}
+            </h3>
+        {% endif %}
+
+        {# Body #}
+        {% if block.body is not empty %}
+            {{ block.body }}
+        {% endif %}
+
+        {# Buttons #}
+        {% if block.buttons %}
+            <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 mt-3">
+                {{ buttonMacros.render(block.buttons, size='small') }}
+            </div>
+        {% endif %}
+
+    </div>
+
+{% endmacro %}
+
+
+{# ==========================================================
+   QUOTE CARD MACRO
+========================================================== #}
+
+{% macro renderQuoteColumn(block, position='right', orderMobile=2, orderDesktop=2) %}
+
+    <div class="col-xl-6 col-lg-6 col-md-9
+                {% if position == 'right' %}offset-xl-1{% endif %}
+                order-{{ orderMobile }} order-lg-{{ orderDesktop }}">
+
+        {# Card #}
+        <div class="box-shadow-quadruple-large services-box-style-01 hover-box belair-card overflow-hidden border-1">
+
+            <div class="p-6 bg-white last-paragraph-no-margin">
+
+                {# Large quotation mark #}
+                <div class="belair-quote-mark" aria-hidden="true">
+                    &ldquo;
+                </div>
+
+                {# Quote text #}
+                {% if block.quoteText is not empty %}
+                    <blockquote class="belair-quote-text">
+                        {{ block.quoteText }}
+                    </blockquote>
+                {% endif %}
+
+                {# Attribution #}
+                {% if block.quoteAuthor is not empty or block.quoteSource is not empty %}
+
+                    <div class="belair-quote-attribution">
+
+                        {% if block.quoteAuthor is not empty %}
+                            {{ block.quoteAuthor }}
+                        {% endif %}
+
+                        {% if block.quoteAuthor is not empty and block.quoteSource is not empty %}
+                            <span> — </span>
+                        {% endif %}
+
+                        {% if block.quoteSource is not empty %}
+                            {{ block.quoteSource }}
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endmacro %}
+
+
+{# ==========================================================
+   SECTION
+========================================================== #}
+
+<section class="{{ paddingClass }}" {{ bgStyle|raw }}>
+
+    <div class="container">
+
+        <div class="row align-items-center justify-content-center">
+
+            {% if quotePosition == 'left' %}
+
+                {# Quote LEFT - Desktop / Second on mobile #}
+                {{ sectionMacros.renderQuoteColumn(block, 'left', 2, 1) }}
+
+                {# Text RIGHT - First on mobile #}
+                {{ sectionMacros.renderTextColumn(block, 1, 2, 'offset-xl-1') }}
+
+            {% else %}
+
+                {# Text LEFT #}
+                {{ sectionMacros.renderTextColumn(block, 1, 1) }}
+
+                {# Quote RIGHT #}
+                {{ sectionMacros.renderQuoteColumn(block, 'right', 2, 2) }}
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

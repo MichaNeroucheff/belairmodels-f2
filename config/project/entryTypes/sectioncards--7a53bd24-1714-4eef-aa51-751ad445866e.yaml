@@ -1,0 +1,196 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  ca00853f-93df-4741-951c-42fe32b8b105:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2025-10-03T07:51:48+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 44a9aa0c-959d-46f6-a11c-fa87caf9570e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-29T21:55:23+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: badge
+            instructions: null
+            label: Badge
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fce7aa9d-051c-4307-9430-c0be87e2b032
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T07:55:41+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: heading
+            instructions: null
+            label: Heading
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1743492b-1b28-4ec6-b0b5-952f61d94a55
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T07:55:41+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ce1addef-afe8-4ba7-a396-72306fea5093 # Rich text light
+            handle: intro
+            instructions: null
+            label: Introduction
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1aaa05f9-84ff-4ae9-8bb1-0e8def569c42
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T08:10:09+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 509b8402-fb27-48c8-9a2f-528e0ab8a6a5 # Number of columns
+            handle: numCols
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c12fd5ba-b337-43b1-a11e-2d4d5c49d780
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T07:55:41+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e9d2f273-446a-4dd3-afe0-516578dcf2c9 # Cards
+            handle: cards
+            instructions: null
+            label: Cards
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c917fb5e-e462-412d-bbca-18c41d9d27be
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-10-30T10:48:11+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 723c72b2-12a3-4a8d-aa30-b0e65efeb05e # Link
+            handle: moreLink
+            instructions: null
+            label: 'More link'
+            oldFieldUid: 723c72b2-12a3-4a8d-aa30-b0e65efeb05e # Link
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5a8af2eb-6994-48d7-bfdc-95a384acf090
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 805c6954-3875-499f-b92f-179f0fc0390d
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-10-03T14:56:51+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7a2366d4-5aa7-4bc7-bc8e-e8295330a7a3 # Section padding
+            handle: sectionPadding
+            instructions: null
+            label: 'Section padding'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 98c00f9b-1641-4081-9db3-0f05c7645a98
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T14:56:51+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 87b56bd4-39f6-4323-940c-20ca89677382 # Section bg color
+            handle: sectionBgColor
+            instructions: null
+            label: 'Section bg color'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d5223eda-ba77-49c8-8e29-e3d770191708
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'More settings'
+        uid: 12731a9c-674e-4447-8c32-4c6cae4edffb
+        userCondition: null
+    thumbFieldKey: null
+handle: sectioncards
+hasTitleField: true
+icon: grid
+name: 'Section cards'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

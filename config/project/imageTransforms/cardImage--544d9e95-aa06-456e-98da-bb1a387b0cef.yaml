@@ -1,0 +1,11 @@
+fill: null
+format: null
+handle: cardImage
+height: 660
+interlace: none
+mode: crop
+name: 'Card image'
+position: center-center
+quality: null
+upscale: true
+width: 800

@@ -1,0 +1,67 @@
+columnSuffix: null
+handle: fieldRichTextBody
+instructions: null
+name: 'Rich text body'
+searchable: false
+settings:
+  availableTransforms: ''
+  availableVolumes: ''
+  characterLimit: null
+  css: null
+  cssFile: null
+  defaultTransform: null
+  defaultUploadLocationSubpath: null
+  defaultUploadLocationVolume: null
+  fullGraphqlData: true
+  headingLevels:
+    - 4
+    - 5
+    - 6
+  imageEntryTypeUid: null
+  imageFieldUid: null
+  imageMode: img
+  js: null
+  jsFile: null
+  options:
+    __assoc__:
+      -
+        - alignment
+        -
+          __assoc__:
+            -
+              - options
+              -
+                - left
+                - right
+  parseEmbeds: false
+  purifierConfig: null
+  purifyHtml: true
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  showWordCount: false
+  sourceEditingGroups:
+    - __ADMINS__
+  toolbar:
+    - heading
+    - alignment
+    - '|'
+    - bold
+    - italic
+    - underline
+    - strikethrough
+    - superscript
+    - subscript
+    - fontColor
+    - fontBackgroundColor
+    - '|'
+    - bulletedList
+    - numberedList
+    - todoList
+    - outdent
+    - indent
+    - '|'
+    - link
+  wordLimit: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\ckeditor\Field

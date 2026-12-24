@@ -1,0 +1,13 @@
+columnSuffix: null
+handle: fieldTargetLink
+instructions: null
+name: 'Target link'
+searchable: false
+settings:
+  default: true
+  offLabel: Blank
+  onLabel: Self
+  showLabelsInCards: false
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Lightswitch

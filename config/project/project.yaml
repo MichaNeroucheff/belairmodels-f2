@@ -1,0 +1,318 @@
+dateModified: 1798104778
+email:
+  fromEmail: $EMAIL_FROM_ADDRESS
+  fromName: $EMAIL_FROM_NAME
+  replyToEmail: $EMAIL_FROM_ADDRESS
+  template: null
+  transportSettings:
+    host: $EMAIL_HOST
+    password: $EMAIL_PASSWORD
+    port: $EMAIL_PORT
+    useAuthentication: $EMAIL_USE_AUTHENTICATION
+    username: $EMAIL_USERNAME
+  transportType: craft\mail\transportadapters\Smtp
+fs:
+  generalS3:
+    hasUrls: true
+    name: 'General S3'
+    settings:
+      bucket: $DO_SPACES_BUCKET
+      contentDisposition: ''
+      endpoint: $DO_SPACES_ENDPOINT
+      expires: ''
+      keyId: $DO_SPACES_PUBLIC_KEY
+      region: $DO_SPACES_REGION
+      secret: $DO_SPACES_SECRET_KEY
+      subfolder: $SECTION_SUB_FOLDER
+    type: vaersaagod\dospaces\Fs
+    url: $DO_SPACES_URL
+meta:
+  __names__:
+    0eba04b8-7cbb-4ee5-ac5d-c59782f019c4: 'Events list' # Events list
+    0f68e46b-4c72-45d8-9f22-6f1561bdd83a: Embed # Embed
+    1a9489cc-9334-48a4-bafa-db9cca7bb4b6: 'Left or Right text' # Left or Right text
+    1f9c292d-503e-471e-9b84-3189734c8dbb: 'Fancy text Boxes' # Fancy text Boxes
+    2a86ffc0-e569-4be9-8c66-57be5762303b: 'Section latest news' # Section latest news
+    2bd81397-8c6b-4ecc-8df9-ab3d516ad4c3: 'Section call to action' # Section call to action
+    2d94bb19-9646-49e5-b866-dd5f0e0b358b: 'Icon card' # Icon card
+    2e20e35c-1c65-48d3-aa0c-0af9a4286c4d: 'Plain text' # Plain text
+    3c27b985-73ee-45b9-a876-ac629495ba5f: 'General S3' # General S3
+    3dac0828-b230-4eb7-bfa1-2bf4d21a88ac: 'Header navigation' # Header navigation
+    4a6f3839-5982-4fd4-b606-06d3cb6c82e5: 'Content Block Home' # Content Block Home
+    4aae2439-c4b3-4bcc-8b38-4d214243ce87: 'belairmodels F2' # belairmodels F2
+    5b540c71-5c73-4065-8da9-d3fa060585a8: 'Toggle style' # Toggle style
+    5c97d0c0-2a71-4e49-8dc5-07ae7861cd3a: 'Footer setup' # Footer setup
+    6c92f1f8-2920-42f3-afb1-70e700516178: Button # Button
+    6cb9b9e6-f076-48ac-91ed-51e73f98b7f2: 'Event thumbnail' # Event thumbnail
+    07a1e1d2-178a-4eee-b9dc-0f5b71d2a0e6: 'Text image small' # Text image small
+    7a53bd24-1714-4eef-aa51-751ad445866e: 'Section cards' # Section cards
+    7a2366d4-5aa7-4bc7-bc8e-e8295330a7a3: 'Section padding' # Section padding
+    7acd5ccb-7af5-466b-9305-6946cb067580: Lightswitch # Lightswitch
+    7b946052-1300-4310-91f3-c2eb01c5c14a: 'Favico default' # Favico default
+    7c0d1c74-ea20-457c-9d0b-b4dd803d76a5: Toggle # Toggle
+    8c0a7ee5-13a9-436c-b0bd-dd84f83d6f14: Card # Card
+    8dc92d19-7566-474e-a796-c67249b8a404: Size # Size
+    8e6d0a8d-16de-4078-bf3b-fcd89d29bd11: 'Section map' # Section map
+    8ed99c01-d65e-4d1b-8d78-c3958abf50df: 'Background image' # Background image
+    13cb326e-26b0-4dd5-9e68-71c5a00a361f: 'Belairmodels F2 FR' # Belairmodels F2 FR
+    13f2bea6-7209-4f9d-b372-82ab5d67ebf5: 'Rich text body' # Rich text body
+    14ca4082-e86b-4dac-aa85-7623580b5661: Longitude # Longitude
+    14ec745d-66e4-47a7-bd39-583d8f3e232f: 'Toggle image' # Toggle image
+    18f9cf08-107b-4e12-bd83-4093bb0f756b: 'Section toggles with text' # Section toggles with text
+    22aba894-bad7-4077-bf1c-8672b8db4bff: Latitude # Latitude
+    22d2a3db-4be4-488e-bb9e-c93d2b55a99a: 'Section icon cards' # Section icon cards
+    23d0e6ea-116b-4783-b981-f816d8b3f890: 'Belairmodels F2 EN' # Belairmodels F2 EN
+    28b44547-5e68-4109-a275-68bce217a164: 'Content Block News' # Content Block News
+    55f48e1f-be6c-457e-b940-c2eb1dceb966: Email # Email
+    61d6588c-e4ff-43eb-aae8-b18e17a58669: 'Icon cards' # Icon cards
+    65e34986-1fda-43ea-8ed0-b69c9fecf9e5: 'News list' # News list
+    70c46341-a5c8-42f6-8a69-a87e7d94aeea: 'Double images' # Double images
+    73aa5071-151b-4562-8231-59310d967926: 'Quick links' # Quick links
+    74e89fbe-d733-4eaf-9856-3bc7093bf291: 'Section parallax' # Section parallax
+    82f193d3-25ce-4f50-a862-2e7834fd7528: 'Website setting' # Website setting
+    83df478a-7d0e-445b-846b-86e3894ff9b4: 'Belairmodels F2 NL' # Belairmodels F2 NL
+    87b56bd4-39f6-4323-940c-20ca89677382: 'Section bg color' # Section bg color
+    88b76441-b15f-4595-bd0d-72a696a612b8: Slide # Slide
+    92a55ca2-ecad-4579-8c62-a1894a05e708: 'Favico medium' # Favico medium
+    227dab2d-0cd7-4d44-b3d3-f45f9490c0cc: 'Toggle image vertical' # Toggle image vertical
+    324a659c-e77e-475f-9897-96ecf73a2bbf: Navigation # Navigation
+    455e09e1-af1c-48d9-b830-39568f4e03c1: Links # Links
+    509b8402-fb27-48c8-9a2f-528e0ab8a6a5: 'Number of columns' # Number of columns
+    521d6859-5c38-4800-90d3-228e0b9a6d94: 'Section page title' # Section page title
+    544d9e95-aa06-456e-98da-bb1a387b0cef: 'Card image' # Card image
+    682ce70d-3dd9-4aa3-bcfb-d45eca119c1a: 'Competition sections' # Competition sections
+    691f424f-ee1c-4fe9-9f66-c7d5155bcc1c: 'Competition section' # Competition section
+    723c72b2-12a3-4a8d-aa30-b0e65efeb05e: Link # Link
+    821b4712-c8c9-437a-bca9-8688cdd3151a: 'Rich text cell' # Rich text cell
+    843c5d43-9959-4cce-bee1-2470b998d02f: Locations # Locations
+    856c80b7-55b7-4bd7-9a08-a56683ac671d: Events # Events
+    882e2120-6717-459a-ab19-0d400bf9750b: 'Section fancy text boxes' # Section fancy text boxes
+    894d946e-e008-44fc-8138-7134a36b3aa8: Country # Country
+    930bc0b0-d1a5-4b3b-ab17-fab546a5ed8b: 'News thumbnail' # News thumbnail
+    934bee7a-6257-4b27-b082-6d630fac2563: 'Quick navigation' # Quick navigation
+    2845f992-efbd-420d-bf77-dd6b69d5a491: Zoom # Zoom
+    2936e7bd-5cb8-4af2-aefd-58db54e9464d: Location # Location
+    3592c03c-ec33-4abb-89e8-aae20571d1a9: 'Events list' # Events list
+    5242ae32-e4fe-43ca-9c80-588d28f398ac: 'Section text with images' # Section text with images
+    5502a7d4-760c-4bdd-9a70-b98e4c691b21: 'Table cell' # Table cell
+    6296c90d-072f-45c4-b271-fbb43ff192f1: 'Facebook image' # Facebook image
+    7049e907-2edf-492c-beaa-c445a1bc0c3d: 'Date time' # Date time
+    7209ad79-f7dd-4ccc-a56c-1c02310666c1: Class # Class
+    7395c2a7-8086-40ba-a6bb-57b144573555: Heros # Heros
+    8656ff3e-48d8-4b7e-ba25-31eef689c168: 'News list' # News list
+    9803f03b-e86b-470e-be15-758cd1fe15dd: News # News
+    9907a1bd-b15c-482c-b3ee-29a8cc8aec0b: 'Favico large' # Favico large
+    23245a98-bbd9-4a04-8a46-248dfd0b1419: Hero # Hero
+    27260a66-fc4c-4316-9dfa-0763559965e1: 'Target link' # Target link
+    70471e26-8bf3-4dee-9b3c-b0112aef696e: Homepage # Homepage
+    74699b07-c7cf-42a6-bc31-21ba77dbf965: 'GLOBAL - Header navigation' # GLOBAL - Header navigation
+    82533bd6-deaa-4680-b47e-a0cac19d3b2e: 'Section table' # Section table
+    286513d5-74d7-4418-87e4-3e82e9c0c3d0: Align # Align
+    356069a8-6d0a-4d92-9bdc-f654e0fe6318: Image # Image
+    592606da-2c2d-42a6-b6c3-7a977a52afc3: 'Portfolio thumbnail' # Portfolio thumbnail
+    609814d5-2849-483f-864f-bfc8ac6e0c3c: Hero # Hero
+    4873167e-2b95-408e-bf86-9cbdaf07548f: Feature # Feature
+    06971284-4310-4639-8d57-b1f126237017: 'Section embed' # Section embed
+    30643457-a93e-4bfb-bff1-dfda07e08b16: 'GLOBAL - Website settings' # GLOBAL - Website settings
+    60630305-cd41-4fc1-b55d-1ee25d4cfa2a: Event # Event
+    61598387-9ba4-4bec-864c-539fe0433f1e: Images # Images
+    86968209-35e7-477b-b49c-ae3be5d8d0a2: About # About
+    a02583c4-7263-4eea-b53b-8023160b9282: 'Favico small' # Favico small
+    a10a8611-deb7-4ead-a0c6-210a6c854aec: Slider # Slider
+    a31de66a-7b96-47c5-879f-e83c18f8f01e: News # News
+    a87eb63b-d79f-4e7a-b0ac-323052fdd352: 'Rich text full' # Rich text full
+    a887cc8f-d3d8-41a9-90b4-3f5d99c9813a: Downloads # Downloads
+    a9672c4e-9335-40f2-b622-2f7cdc43abf0: Seo # Seo
+    aad5b8b1-04a2-4fd8-a040-e8b8470aa99a: 'Event Type' # Event Type
+    ab234aa3-844f-430a-b184-154766a88a04: 'Icon size' # Icon size
+    abc9488d-7984-447b-b034-50ae48c987c4: Toggles # Toggles
+    ae3a65c6-09d7-4634-b322-ae35ccc0ccb3: 'Date range' # Date range
+    af6711aa-145f-40f6-b172-e2b51ee25ef5: 'Section heros' # Section heros
+    afdfa147-9626-4b8d-a120-b9ed71f06837: Icon # Icon
+    b4335bcc-4fcf-4832-9656-774bdb822d73: 'Section small call to action' # Section small call to action
+    b7290c27-e0c4-4fb3-b068-323f7b60f98d: 'Content Block Event' # Content Block Event
+    b5821844-c57d-4c01-b355-fb2e991fd665: 'Banner height' # Banner height
+    bbd56bfc-1cb5-4c2a-baa6-42c8eb1491bf: 'Column layout' # Column layout
+    bd2db17e-0ad5-4a7b-994e-c84e5d14fec5: 'Contact form Image' # Contact form Image
+    bea84a84-3616-475b-a5c8-9ddc8afe49ed: 'Section simple text' # Section simple text
+    c5cfd9ed-4263-4487-9a99-6104f2717b80: 'GLOBAL - Footer setup' # GLOBAL - Footer setup
+    c6e43379-0fc7-4990-9781-c8d3145aa638: Homepage # Homepage
+    c54d9119-c216-48f3-94cd-2af5c6085d14: About # About
+    c2525e4d-37a5-492c-b220-15e42595a01b: 'Quick Links' # Quick Links
+    c9627d55-01df-40b6-8e53-75e505d23745: 'Table cells' # Table cells
+    c69514d7-e33f-4006-9e7b-281ac2c94cf7: 'Text color' # Text color
+    c73712f8-df35-4a67-b6d8-22ab9c6eaf11: 'Section toggles with image' # Section toggles with image
+    cd6ba8f0-0321-4cc6-8d09-88fb451f6843: 'Section portfolio' # Section portfolio
+    cdd9c98a-0580-4a5e-9486-3ae246b45aac: 'Section toggles' # Section toggles
+    ce1addef-afe8-4ba7-a396-72306fea5093: 'Rich text light' # Rich text light
+    d0bde56c-6795-4c8c-8303-0c4ebc847a86: 'Plain text lbr' # Plain text lbr
+    d01b0a3d-8910-44ab-a84c-c985d84e8a48: Download # Download
+    d1cba8ff-3892-4bae-8a0d-aff06a04d1eb: 'Fancy text box' # Fancy text box
+    d7aac674-1b3c-48f9-92d4-5380c79b38c3: 'Competition sections' # Competition sections
+    dbd84542-593a-4a1b-b58c-2e0531b6363a: 'Left or Right' # Left or Right
+    dd8eb6be-7ee0-4743-a5a3-1c4399cd10f7: 'Text image large' # Text image large
+    e054aa12-89e8-4088-9844-2dfde722f3ca: 'Section slider' # Section slider
+    e6b35cfa-03bb-46a5-82df-30174920970d: Buttons # Buttons
+    e9d2f273-446a-4dd3-afe0-516578dcf2c9: Cards # Cards
+    e60d192f-f41e-489c-abaa-8c16277f33e6: TwitterImage # TwitterImage
+    e299fbe0-ee4a-4ecc-a886-4720b59a9a94: 'Section downloads' # Section downloads
+    e978e4c9-5295-4f1f-b423-3714c6bfd47c: 'Header Logo' # Header Logo
+    ec6291c1-855b-4e3d-aa0e-47cc3d791b87: 'Section text with quote' # Section text with quote
+    ed8750a5-5ccd-4d44-8fda-b501efb35246: 'Section features' # Section features
+    eec9d479-e9a8-47c5-a2f6-1c8fb0caea69: Number # Number
+    f039ccd6-ba76-4745-ba2e-fafeca372d6d: 'Content Block About' # Content Block About
+    f3a74180-c750-4e36-9ebf-064a3b83bac2: 'Quick navigation' # Quick navigation
+    f66b4a11-28cb-47a6-a79a-25bf23ed8d51: 'Section double embed' # Section double embed
+    f372b58c-34f6-4f9f-8121-eca2da41622b: 'Header Logo x2' # Header Logo x2
+    f284938f-a026-40d9-9908-8af3442648e0: Subnavigation # Subnavigation
+    f4361360-c34e-42b5-8de6-378187de0eeb: Navigation # Navigation
+    fb8c167d-6c22-48df-accf-a7210384f781: 'Event Status' # Event Status
+    fcd1502b-743c-497a-a082-32f9987bdf9f: Features # Features
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 5.6.0.0
+  date-range:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+  dospaces:
+    edition: standard
+    enabled: true
+    schemaVersion: 2.0.0
+  knock-knock:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.2.0
+    settings:
+      activityRetention: null
+      checkInvalidLogins: false
+      cookieDuration: 3600
+      enableCpProtection: '0'
+      enableStaticCaching: '0'
+      enabled: $KNOCKKNOCK_ENABLED
+      forcedRedirect: ''
+      invalidLoginWindowDuration: '3600'
+      lockoutDuration: null
+      loginPath: ''
+      maxInvalidLogins: 10
+      password: BELvf487
+      siteSettings:
+        __assoc__:
+          -
+            - belairmodelsEn
+            -
+              __assoc__:
+                -
+                  - enabled
+                  - '0'
+                -
+                  - password
+                  - ''
+                -
+                  - template
+                  - ''
+          -
+            - belairmodelsFr
+            -
+              __assoc__:
+                -
+                  - enabled
+                  - '0'
+                -
+                  - password
+                  - ''
+                -
+                  - template
+                  - ''
+          -
+            - belairmodelsNl
+            -
+              __assoc__:
+                -
+                  - enabled
+                  - '0'
+                -
+                  - password
+                  - ''
+                -
+                  - template
+                  - ''
+          -
+            - belairmodelsDe
+            -
+              __assoc__:
+                -
+                  - enabled
+                  - '0'
+                -
+                  - password
+                  - ''
+                -
+                  - template
+                  - ''
+      staticCacheCookieName: ''
+      template: ''
+  oembed:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.1
+  seo:
+    edition: standard
+    enabled: true
+    schemaVersion: 3.2.0
+    settings:
+      description: ''
+      facebookAppId: ''
+      metaTemplate: ''
+      removeAlternateUrls: ''
+      robots:
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+        - ''
+      robotsTxt: "{# Sitemap URL #}\r\nSitemap: {{ url(seo.sitemapName ~ '.xml') }}\r\n\r\n{# Disallows #}\r\n{% if craft.app.config.env != 'production' %}\r\n\r\n{# Disallow access to everything when NOT in production #}\r\nUser-agent: *\r\nDisallow: /\r\n\r\n{% else %}\r\n\r\n{# Disallow access to cpresources/ when live #}\r\nUser-agent: *\r\nDisallow: /cpresources/\r\n\r\n{% endif %}"
+      sitemapLimit: '1000'
+      sitemapName: sitemap
+      socialImage: ''
+      title:
+        -
+          __assoc__:
+            -
+              - key
+              - '1'
+            -
+              - locked
+              - '0'
+            -
+              - template
+              - "{{ 'metaSiteTitle'|t }}"
+        -
+          __assoc__:
+            -
+              - key
+              - '2'
+            -
+              - locked
+              - '0'
+            -
+              - template
+              - ' - { title }'
+      twitterHandle: ''
+system:
+  edition: solo
+  live: true
+  name: 'Belairmodels F2'
+  retryDuration: null
+  schemaVersion: 5.12.0.2
+  timeZone: Europe/Brussels
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

@@ -1,0 +1,29 @@
+columnSuffix: null
+handle: fieldFeatures
+instructions: null
+name: Features
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 4873167e-2b95-408e-bf86-9cbdaf07548f # Feature
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: 4
+  minEntries: 2
+  pageSize: 50
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: cards
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix

@@ -1,0 +1,282 @@
+<!doctype html>
+<html class="no-js" lang="{{ craft.app.sites.currentSite.language }}">
+{% set favico = websiteSettings.favico.one() ?? null %}
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="author" content="Glucone">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    {# --- Include SEO metadata --- #}
+    {% include '_embeds/_seo' %}
+    <!-- favicon icon -->
+    <link rel="shortcut icon" href="{{ favico ? favico.getUrl('favicoDefault') : 'https://placehold.co/32x32' }}">
+    <link rel="apple-touch-icon" href="{{ favico ? favico.getUrl('favicoSmall') : 'https://placehold.co/57x57' }}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{{ favico ? favico.getUrl('favicoMedium') : 'https://placehold.co/72x72' }}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{{ favico ? favico.getUrl('favicoLarge') : 'https://placehold.co/114x114' }}">
+    <!-- google fonts preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- style sheets and font icons -->
+    <link rel="stylesheet" href="/css/vendors.min.css"/>
+    <link rel="stylesheet" href="/css/icon.min.css"/>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="/css/responsive.css"/>
+    <link rel="stylesheet" href="/css/custom.css" />
+
+</head>
+<body data-mobile-nav-style="classic">
+<div class="lba-header">
+    <div class="lba-topline" aria-hidden="true"></div>
+    <!-- start header -->
+    <header>
+        <!-- start navigation -->
+        {% set defaultLogo = websiteSettings.defaultLogo.one() ?? null %}
+        {% set altLogo = websiteSettings.altLogo.one() ?? null %}
+        {% set mobileLogo = websiteSettings.mobileLogo.one() ?? null %}
+        <nav class="navbar navbar-expand-lg header-light bg-white header-demo">
+            <div class="container-fluid">
+            <div class="col-auto col-xxl-3 col-lg-2 me-lg-0 me-auto">
+                <a class="navbar-brand" href="{{ craft.app.sites.currentSite.baseUrl }}">
+                    <img src="{{ defaultLogo ? defaultLogo.getUrl('headerLogo') : 'https://placehold.co/170x60' }}" data-at2x="{{ defaultLogo ? defaultLogo.getUrl('headerLogoX2') : 'https://placehold.co/324x104' }}" alt="{{ defaultLogo ? defaultLogo.alt : '' }}" class="default-logo">
+                    <img src="{{ altLogo ? altLogo.getUrl('headerLogo') : 'https://placehold.co/170x60' }}" data-at2x="{{ altLogo ? altLogo.getUrl('headerLogoX2') : 'https://placehold.co/324x104' }}" alt="{{ altLogo ? altLogo.alt : '' }}" class="alt-logo">
+                    <img src="{{ mobileLogo ? mobileLogo.getUrl('headerLogoX2') : 'https://placehold.co/324x104' }}" data-at2x="{{ mobileLogo ? mobileLogo.getUrl('headerLogoX2') : 'https://placehold.co/324x104' }}" alt="{{ mobileLogo ? mobileLogo.alt : '' }}" class="mobile-logo">
+                </a>
+            </div>
+            <div class="col-auto menu-order position-static">
+
+                <button class="navbar-toggler ms-auto" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav"
+                        aria-controls="navbarNav"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-line"></span>
+                    <span class="navbar-toggler-line"></span>
+                    <span class="navbar-toggler-line"></span>
+                    <span class="navbar-toggler-line"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+
+                    <ul class="navbar-nav alt-font">
+
+                        {% for mainMenu in headerNavigation.mainNavigation %}
+                            {% if mainMenu.subnavigation is defined and mainMenu.subnavigation|length > 0 %}
+                                <li class="nav-item dropdown dropdown-with-icon-style02">
+                                    <a href="{{ mainMenu.mainLink.url }}"
+                                       target="{{ mainMenu.mainLink.target }}"
+                                       class="nav-link">
+                                        {{ mainMenu.mainLink.label }}
+                                    </a>
+
+                                    <i class="fa-solid fa-angle-down dropdown-toggle"
+                                       id="navbarDropdownMenuLink-{{ loop.index }}"
+                                       role="button"
+                                       data-bs-toggle="dropdown"
+                                       aria-expanded="false"></i>
+
+                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink-{{ loop.index }}">
+                                        {% for submenu in mainMenu.subnavigation %}
+                                            <li>
+                                                <a href="{{ submenu.sublink.url }}" target="{{ submenu.sublink.target }}">
+                                                    {% if submenu.linkIcon is defined and submenu.linkIcon is not empty %}
+                                                        <i class="fa-solid fa-{{ submenu.linkIcon }}"></i>
+                                                    {% endif %}
+                                                    {{ submenu.sublink.label }}
+                                                </a>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </li>
+                            {% else %}
+                                <li class="nav-item">
+                                    <a href="{{ mainMenu.mainLink.url }}"
+                                       target="{{ mainMenu.mainLink.target }}"
+                                       class="nav-link">
+                                        {{ mainMenu.mainLink.label }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if headerNavigation.focusLink %}
+                            <li class="nav-item d-sm-none">
+                                <a href="{{ headerNavigation.focusLink.url }}"
+                                   target="{{ headerNavigation.focusLink.target }}"
+                                   class="nav-link">
+                                    {{ headerNavigation.focusLink.label }}
+                                </a>
+                            </li>
+                        {% endif %}
+
+                        {# Mobile language switcher #}
+                        <li class="nav-item nav-language-mobile">
+                            <span class="nav-link language-label">Language</span>
+
+                            <div class="mobile-language-links">
+                                {% for site in craft.app.sites.getAllSites() %}
+                                    {% set localizedEntry = entry is defined ? craft.entries.id(entry.id).siteId(site.id).one() : null %}
+
+                                    {% if localizedEntry %}
+                                        <a href="{{ localizedEntry.url }}"
+                                           class="{{ site.id == craft.app.sites.currentSite.id ? 'active' : '' }}">
+                                            {{ site.language|slice(0, 2)|upper }}
+                                        </a>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+                <div class="col-auto col-xxl-3 col-lg-3 text-end d-none d-sm-flex ms-auto">
+
+                    <div class="header-icon header-actions">
+
+                        {# Desktop language switcher #}
+                        <div class="language-switcher dropdown d-none d-lg-flex">
+
+                            <button class="btn btn-very-small btn-transparent-dark-gray btn-rounded dropdown-toggle"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                {{ craft.app.sites.currentSite.language|slice(0, 2)|upper }}
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                {% for site in craft.app.sites.getAllSites() %}
+                                    {% set localizedEntry = entry is defined ? craft.entries.id(entry.id).siteId(site.id).one() : null %}
+
+                                    {% if localizedEntry %}
+                                        <li>
+                                            <a class="dropdown-item {{ site.id == craft.app.sites.currentSite.id ? 'active' : '' }}"
+                                               href="{{ localizedEntry.url }}">
+                                                {{ site.language|slice(0, 2)|upper }}
+                                            </a>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+
+                        </div>
+
+                        {% if headerNavigation.focusLink %}
+
+                        {# Contact button #}
+                        <div class="header-button">
+                            <a href="{{ headerNavigation.focusLink.url }}"
+                               target="{{ headerNavigation.focusLink.target }}"
+                               class="btn btn-very-small btn-transparent-dark-gray btn-rounded">
+                                {{ headerNavigation.focusLink.label }}
+                            </a>
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+        </div>
+    </nav>
+    <!-- end navigation -->
+</header>
+<!-- end header -->
+</div>
+
+    {% block content %}
+
+    {% endblock %}
+
+<!-- start footer -->
+<footer class="pt-5 pb-5 sm-pt-40px sm-pb-45px footer-white footer-compact">
+    <div class="container">
+        <div class="row justify-content-center">
+            <!-- start footer column -->
+            <div class="col-lg-3 col-sm-6 last-paragraph-no-margin order-5 order-sm-4 order-lg-1 text-center text-sm-start">
+                <a href="{{ craft.app.sites.currentSite.baseUrl }}"
+                   class="mb-15px d-block d-lg-inline-block">
+
+                    {# Check if a logo is set in footerSetup #}
+                    {% if footerSetup.logo is defined and footerSetup.logo|length %}
+                        {% set logo = footerSetup.logo.one() %}
+                        {% if logo %}
+                            <img src="{{ logo.url }}"
+                                 width="200"
+                                 alt="{{ logo.alt }}">
+                        {% else %}
+                            {# Fallback placeholder image #}
+                            <img src="https://placehold.co/200x200" width="200" alt="Logo Placeholder">
+                        {% endif %}
+                    {% else %}
+                        {# Fallback placeholder image #}
+                        <img src="https://placehold.co/200x200" width="200" alt="Logo Placeholder">
+                    {% endif %}
+                </a>
+                <p class="w-90 sm-w-100 d-inline-block mb-15px">{{ footerSetup.description }}</p>
+                <p style="font-size: 0.8rem;">&copy; {{ "now"|date("Y") }} {{ footerSetup.copyright }}</p>
+            </div>
+            <!-- end footer column -->
+            {# --- Footer Quick Links Columns --- #}
+            {% if footerSetup.quickNavigation is defined and footerSetup.quickNavigation|length %}
+                {% for quickNav in footerSetup.quickNavigation %}
+                    <div class="col-6 col-lg-2 col-sm-4 md-mb-50px sm-mb-30px order-{{ loop.index }} order-lg-{{ loop.index + 1 }} text-center text-lg-start">
+
+                        {# Column heading #}
+                        {% if quickNav.quickNavHeading is defined and quickNav.quickNavHeading %}
+                            <span class="alt-font d-block text-black mb-5px">{{ quickNav.quickNavHeading }}</span>
+                        {% endif %}
+
+                        {# Column links #}
+                        {% if quickNav.quickLinks is defined and quickNav.quickLinks|length %}
+                            <ul class="list-unstyled">
+                                {% for quickLink in quickNav.quickLinks %}
+                                    <li><a href="{{ quickLink.quickLink.url }}" target="{{ quickLink.quickLink.target }}">
+                                            {% if quickLink.quickLinkIcon is defined and quickLink.quickLinkIcon is not empty %}
+                                                <i class="fa-solid fa-{{ quickLink.quickLinkIcon }}"></i>
+                                            {% endif %}
+                                            {{ quickLink.quickLink.label}}
+                                        </a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- start footer column -->
+            <div class="col-7 col-lg-3 col-sm-6 xs-mb-30px last-paragraph-no-margin order-4 order-sm-5 order-lg-5 text-center text-lg-start">
+                <span class="alt-font d-block text-black mb-5px">{{ footerSetup.getInTouchHeading }}</span>
+                <p class="w-80 lg-w-100 md-w-70 sm-w-100 mb-10px">{{ footerSetup.getInTouchBody }}</p>
+                <div>
+                    <i class="feather icon-feather-phone-call icon-very-small text-white me-10px"></i>
+                    <a href="tel:12345678910" class="text-white">{{ footerSetup.getInTouchPhone }}</a>
+                </div>
+                <div>
+                    <i class="feather icon-feather-mail icon-very-small text-white me-10px"></i>
+                    <a href="mailto:{{ footerSetup.getInTouchMail }}" class="text-white text-decoration-line-bottom">{{ footerSetup.getInTouchMail }}</a>
+                </div>
+            </div>
+            <!-- end footer column -->
+        </div>
+    </div>
+</footer>
+<!-- end footer -->
+<!-- start sticky column -->
+<div class="sticky-wrap z-index-1 d-none d-xl-inline-block" data-animation-delay="100" data-shadow-animation="true">
+    <span class="fs-15 fw-500"><i class="feather icon-feather-mail icon-small me-10px align-middle"></i>{{ websiteSettings.stickyWarpText }} — <a href="{{ websiteSettings.stickyWarpLink.url }}" target="{{ websiteSettings.stickyWarpLink.target }}" class="text-decoration-line-bottom fw-600">{{ websiteSettings.stickyWarpLink.label }}</a></span>
+</div>
+<!-- end sticky column -->
+<!-- start scroll progress -->
+<div class="scroll-progress d-none d-xxl-block">
+    <a href="#" class="scroll-top" aria-label="scroll">
+        <span class="scroll-text">Scroll</span><span class="scroll-line"><span class="scroll-point"></span></span>
+    </a>
+</div>
+<!-- end scroll progress -->
+<!-- javascript libraries -->
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/vendors.min.js"></script>
+<script type="text/javascript" src="/js/main.js"></script>
+</body>
+</html>

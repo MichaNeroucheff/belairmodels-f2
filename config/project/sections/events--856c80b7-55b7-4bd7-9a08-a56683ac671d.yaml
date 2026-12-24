@@ -1,0 +1,32 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 60630305-cd41-4fc1-b55d-1ee25d4cfa2a # Event
+handle: events
+maxAuthors: 1
+minAuthors: 1
+name: Events
+previewTargets:
+  -
+    label: 'Primary entry page'
+    refresh: '1'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  13cb326e-26b0-4dd5-9e68-71c5a00a361f: # Belairmodels F2 FR
+    enabledByDefault: true
+    hasUrls: true
+    template: events/_entry.twig
+    uriFormat: 'agenda/{slug}'
+  23d0e6ea-116b-4783-b981-f816d8b3f890: # Belairmodels F2 EN
+    enabledByDefault: true
+    hasUrls: true
+    template: events/_entry.twig
+    uriFormat: 'calendar/{slug}'
+  83df478a-7d0e-445b-846b-86e3894ff9b4: # Belairmodels F2 NL
+    enabledByDefault: true
+    hasUrls: true
+    template: events/_entry.twig
+    uriFormat: 'agenda/{slug}'
+type: channel

@@ -1,0 +1,9 @@
+baseUrl: $PRIMARY_SITE_URL
+enabled: true
+handle: belairmodelsF2En
+hasUrls: true
+language: en-BE
+name: 'Belairmodels F2 EN'
+primary: true
+siteGroup: 4aae2439-c4b3-4bcc-8b38-4d214243ce87 # belairmodels F2
+sortOrder: 1

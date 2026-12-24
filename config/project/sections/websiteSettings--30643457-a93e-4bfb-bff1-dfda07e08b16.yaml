@@ -1,0 +1,32 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 82f193d3-25ce-4f50-a862-2e7834fd7528 # Website setting
+handle: websiteSettings
+maxAuthors: 1
+minAuthors: 1
+name: 'GLOBAL - Website settings'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    refresh: '1'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  13cb326e-26b0-4dd5-9e68-71c5a00a361f: # Belairmodels F2 FR
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+  23d0e6ea-116b-4783-b981-f816d8b3f890: # Belairmodels F2 EN
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+  83df478a-7d0e-445b-846b-86e3894ff9b4: # Belairmodels F2 NL
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+type: single

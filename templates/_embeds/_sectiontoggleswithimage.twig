@@ -1,0 +1,83 @@
+{% import "_macros/_buttons.twig" as macros %}
+{# Map padding values to Bootstrap classes #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-toppage pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Inline style for background color if set #}
+{% set bgStyle = block.sectionBgColor is not empty ? 'style="background-color:' ~ block.sectionBgColor ~ ';"' : '' %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+<section class="{{ paddingClass }}" {{ bgStyle|raw }}>
+    <div class="container">
+        <div class="row align-items-center">
+
+            {# --- IMAGE COLUMN --- #}
+            <div class="col-xxl-5 col-lg-5 position-relative md-mb-30px"
+                 data-anime='{ "el": "childs", "translateX": [-50, 0], "opacity": [0,1], "duration": 1200, "delay": 0, "staggervalue": 150, "easing": "easeOutQuad" }'
+                 style="margin-right:-40px;"> {# rapproche l’image du bloc accordéon #}
+
+                {% if block.image.one() %}
+                    {% set image = block.image.one() %}
+                    <img src="{{ image.url('cardImage') }}"
+                         alt="{{ image.title }}"
+                         class="w-100 shadow-sm belair-image"
+                         style="object-fit:cover; height:auto;"
+                         data-no-retina>
+                {% else %}
+                    <img src="https://placehold.co/800x660"
+                         alt="Placeholder image"
+                         class="w-100 shadow-sm belair-image"
+                         style="object-fit:cover; height:auto;"
+                         data-no-retina>
+                {% endif %}
+            </div>
+
+            {# --- ACCORDION COLUMN --- #}
+            <div class="col-xxl-6 col-lg-7 offset-xxl-1">
+                {% if block.heading is not empty %}
+                <h2 class="fw-700 alt-font text-dark-gray ls-minus-2px">{{ block.heading }}</h2>
+                {% endif %}
+                <div class="accordion accordion-style-02" id="accordion-style-02"
+                     data-active-icon="icon-feather-chevron-up"
+                     data-inactive-icon="icon-feather-chevron-down"
+                     data-anime='{ "el": "childs", "translateX": [50, 0], "opacity": [0,1], "duration": 1200, "delay": 0, "staggervalue": 150, "easing": "easeOutQuad" }'>
+
+                    {% for toggle in block.toggles %}
+                        {% if toggle.toggleTitle is not empty or toggle.toggleBody is not empty %}
+                            <!-- start accordion item -->
+                            <div class="accordion-item {% if loop.first %}active-accordion{% endif %}">
+                                <div class="accordion-header border-bottom border-color-extra-medium-gray">
+                                    <a href="#" data-bs-toggle="collapse" data-bs-target="#accordion-style-02-{{ block.slug }}-{{ loop.index }}" aria-expanded="{{ loop.first ? 'true' : 'false' }}" data-bs-parent="#accordion-style-02">
+                                        <div class="accordion-title mb-0 position-relative text-dark-gray pe-30px">
+                                            <i class="feather icon-feather-chevron-up icon-extra-medium"></i>
+                                            <span class="fw-600 fs-18">{{ toggle.toggleTitle }}</span>
+                                        </div>
+                                    </a>
+                                </div>
+                                {% if toggle.toggleBody is not empty %}
+                                    <div id="accordion-style-02-{{ block.slug }}-{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" data-bs-parent="#accordion-style-02">
+                                        <div class="accordion-body last-paragraph-no-margin border-bottom border-color-light-medium-gray">
+                                            {{ toggle.toggleBody }}
+                                            {# Display buttons if not empty #}
+                                            {% if toggle.buttons %}
+                                                {{ macros.render(toggle.buttons, size='small') }}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <!-- end accordion item -->
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

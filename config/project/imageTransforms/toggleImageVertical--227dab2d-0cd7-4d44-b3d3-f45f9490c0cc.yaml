@@ -1,0 +1,11 @@
+fill: null
+format: null
+handle: toggleImageVertical
+height: 118
+interlace: none
+mode: crop
+name: 'Toggle image vertical'
+position: center-center
+quality: null
+upscale: true
+width: 237

@@ -1,0 +1,29 @@
+<form method="post" action="{{ craft.freeform.actionUrl('contactForm') }}">
+    {{ csrfInput() }}
+
+    <div class="position-relative form-group mb-20px">
+        <span class="form-icon"><i class="bi bi-emoji-smile"></i></span>
+        {{ craft.freeform.renderField('contactForm', 'name', { inputClass: 'form-control required', placeholder: 'Your name*' }) }}
+    </div>
+
+    <div class="position-relative form-group mb-20px">
+        <span class="form-icon"><i class="bi bi-envelope"></i></span>
+        {{ craft.freeform.renderField('contactForm', 'email', { inputClass: 'form-control required', placeholder: 'Your email address*' }) }}
+    </div>
+
+    <div class="position-relative form-group form-textarea">
+        <span class="form-icon"><i class="bi bi-chat-square-dots"></i></span>
+        {{ craft.freeform.renderField('contactForm', 'message', { textareaClass: 'form-control', placeholder: 'Your message', rows: 3 }) }}
+    </div>
+
+    <input type="hidden" name="redirect" value="">
+
+    <button type="submit" class="btn btn-small btn-round-edge btn-dark-gray btn-box-shadow mt-20px m-auto submit">
+        Send message
+    </button>
+
+    <div class="form-results mt-20px d-none"></div>
+
+    {{ craft.freeform.renderErrors('contactForm') }}
+    {{ craft.freeform.renderSuccess('contactForm') }}
+</form>

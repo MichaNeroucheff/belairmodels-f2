@@ -1,0 +1,82 @@
+columnSuffix: null
+handle: fieldSectionPadding
+instructions: null
+name: 'Section padding'
+searchable: false
+settings:
+  customOptions: false
+  iconsOnly: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'No padding'
+        -
+          - value
+          - noPadding
+        -
+          - icon
+          - horizontal-rule
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Normal padding'
+        -
+          - value
+          - normalPadding
+        -
+          - icon
+          - grip-lines
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Large padding'
+        -
+          - value
+          - largePadding
+        -
+          - icon
+          - equals
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Top page'
+        -
+          - value
+          - topPage
+        -
+          - icon
+          - arrows-up-to-line
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Bottom page'
+        -
+          - value
+          - bottomPage
+        -
+          - icon
+          - arrows-down-to-line
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\ButtonGroup

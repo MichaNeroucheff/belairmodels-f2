@@ -1,0 +1,64 @@
+columnSuffix: null
+handle: fieldSectionBgColor
+instructions: null
+name: 'Section bg color'
+searchable: false
+settings:
+  allowCustomColors: false
+  palette:
+    __assoc__:
+      -
+        - 0
+        -
+          __assoc__:
+            -
+              - color
+              - '#ffffff'
+            -
+              - label
+              - White
+            -
+              - default
+              - ''
+      -
+        - 3
+        -
+          __assoc__:
+            -
+              - color
+              - '#fafafa'
+            -
+              - label
+              - light
+            -
+              - default
+              - ''
+      -
+        - 1
+        -
+          __assoc__:
+            -
+              - color
+              - '#ededed'
+            -
+              - label
+              - Soft
+            -
+              - default
+              - ''
+      -
+        - 2
+        -
+          __assoc__:
+            -
+              - color
+              - '#c6c6c6'
+            -
+              - label
+              - Medium
+            -
+              - default
+              - ''
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Color

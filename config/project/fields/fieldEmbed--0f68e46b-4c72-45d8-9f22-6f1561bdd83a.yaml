@@ -1,0 +1,10 @@
+columnSuffix: null
+handle: fieldEmbed
+instructions: null
+name: Embed
+searchable: false
+settings:
+  url: ''
+translationKeyFormat: null
+translationMethod: site
+type: wrav\oembed\fields\OembedField

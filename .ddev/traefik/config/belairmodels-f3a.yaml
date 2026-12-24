@@ -1,0 +1,98 @@
+#ddev-generated
+# If you remove the ddev-generated line above you
+# are responsible for maintaining this file. DDEV will not then
+# update it, for example if you add `additional_hostnames`, etc.
+
+http:
+  routers:
+    belairmodels-f3a-web-80-http:
+      entrypoints:
+        - http-80
+      rule: HostRegexp(`^belairmodels-f3a\.ddev\.site$`)
+      
+      service: "belairmodels-f3a-web-80"
+      tls: false
+      # middlewares:
+      #   - "belairmodels-f3a-redirectHttps"
+    belairmodels-f3a-web-8025-http:
+      entrypoints:
+        - http-8025
+      rule: HostRegexp(`^belairmodels-f3a\.ddev\.site$`)
+      
+      service: "belairmodels-f3a-web-8025"
+      tls: false
+      # middlewares:
+      #   - "belairmodels-f3a-redirectHttps"
+    belairmodels-f3a-xhgui-80-http:
+      entrypoints:
+        - http-8143
+      rule: HostRegexp(`^belairmodels-f3a\.ddev\.site$`)
+      
+      service: "belairmodels-f3a-xhgui-80"
+      tls: false
+      # middlewares:
+      #   - "belairmodels-f3a-redirectHttps"
+    
+    
+    
+    belairmodels-f3a-web-80-https:
+      entrypoints:
+        - http-443
+      rule: HostRegexp(`^belairmodels-f3a\.ddev\.site$`)
+      
+      service: "belairmodels-f3a-web-80"
+      
+      tls: true
+      
+    belairmodels-f3a-web-8025-https:
+      entrypoints:
+        - http-8026
+      rule: HostRegexp(`^belairmodels-f3a\.ddev\.site$`)
+      
+      service: "belairmodels-f3a-web-8025"
+      
+      tls: true
+      
+    
+    belairmodels-f3a-xhgui-80-https:
+      entrypoints:
+        - http-8142
+      rule: HostRegexp(`^belairmodels-f3a\.ddev\.site$`)
+      
+      service: "belairmodels-f3a-xhgui-80"
+      
+      tls: true
+      
+    
+
+  middlewares:
+    belairmodels-f3a-redirectHttps:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+  services:
+    belairmodels-f3a-web-80:
+      loadbalancer:
+        servers:
+          - url: http://ddev-belairmodels-f3a-web:80
+        
+    belairmodels-f3a-web-8025:
+      loadbalancer:
+        servers:
+          - url: http://ddev-belairmodels-f3a-web:8025
+        
+    
+    
+    belairmodels-f3a-xhgui-80:
+      loadbalancer:
+        servers:
+          - url: http://ddev-belairmodels-f3a-xhgui:80
+        
+    
+    
+
+tls:
+  certificates:
+    - certFile: /mnt/ddev-global-cache/traefik/certs/belairmodels-f3a.crt
+      keyFile: /mnt/ddev-global-cache/traefik/certs/belairmodels-f3a.key

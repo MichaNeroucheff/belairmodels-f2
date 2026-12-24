@@ -1,0 +1,152 @@
+{# --- _seo.twig : SEO metadata --- #}
+
+{% set siteName = craft.app.sites.currentSite.name %}
+{% set seo = entry.seoMetas ?? null %}
+
+{# =========================
+   TITLE
+========================= #}
+
+<title>
+    {{ seo.title ?? siteName }}
+</title>
+
+
+{# =========================
+   DESCRIPTION
+========================= #}
+
+{% if seo.description %}
+    <meta name="description" content="{{ seo.description }}">
+{% endif %}
+
+
+{# =========================
+   CANONICAL URL
+========================= #}
+
+<link rel="canonical" href="{{ seo.advanced.canonical ?? craft.app.request.absoluteUrl }}">
+
+
+{# =========================
+   SOCIAL (OG / TWITTER)
+========================= #}
+
+{% if seo.social ?? null %}
+
+    {% for network, social in seo.social %}
+
+        {% set socialTitle = social.title ?? seo.title %}
+        {% set socialDescription = social.description ?? seo.description %}
+
+        {# --- IMAGE --- #}
+        {% set socialImage = null %}
+        {% set socialImageUrl = null %}
+
+        {# 1. Image définie dans SEO #}
+        {% if social.imageId ?? null %}
+            {% set socialImage = craft.assets.id(social.imageId).one() %}
+        {% endif %}
+
+        {# 2. Fallback entry image #}
+        {% if not socialImage and entry.image ?? null %}
+            {% set socialImage = entry.image.one() %}
+        {% endif %}
+
+        {# 3. Transform URL #}
+        {% if socialImage %}
+            {% if network == 'facebook' %}
+                {% set socialImageUrl = socialImage.getUrl('facebookImage') %}
+            {% elseif network == 'twitter' %}
+                {% set socialImageUrl = socialImage.getUrl('twitterImage') %}
+            {% endif %}
+        {% endif %}
+
+
+        {# =========================
+           FACEBOOK / OG
+        ========================= #}
+
+        {% if network == 'facebook' %}
+
+            <meta property="og:title" content="{{ socialTitle }}">
+            <meta property="og:description" content="{{ socialDescription }}">
+            <meta property="og:type" content="website">
+            <meta property="og:site_name" content="{{ siteName }}">
+            <meta property="og:url" content="{{ craft.app.request.absoluteUrl }}">
+
+            {% if socialImageUrl %}
+                <meta property="og:image" content="{{ socialImageUrl }}">
+            {% endif %}
+
+
+            {# =========================
+           TWITTER
+        ========================= #}
+
+        {% elseif network == 'twitter' %}
+
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="{{ socialTitle }}">
+            <meta name="twitter:description" content="{{ socialDescription }}">
+
+            {% if socialImageUrl %}
+                <meta name="twitter:image" content="{{ socialImageUrl }}">
+            {% endif %}
+
+        {% endif %}
+
+    {% endfor %}
+{% endif %}
+
+
+{# =========================
+   HREFLANG (MULTI-SITE)
+========================= #}
+
+{% set currentSite = craft.app.sites.currentSite %}
+{% set sites = craft.app.sites.getAllSites() %}
+{% set currentHost = craft.app.request.hostName %}
+{% set currentPath = craft.app.request.getPathInfo() %}
+{% set hasEntry = entry ?? null %}
+
+{% for site in sites %}
+
+    {% if site.id != currentSite.id %}
+
+        {% set siteHost = site.baseUrl
+            | replace({'https://':'','http://':''})
+            | split('/')
+            | first
+        %}
+
+        {% if siteHost == currentHost %}
+
+            {% if hasEntry %}
+
+                {% set translatedEntry = craft.entries()
+                    .id(entry.id)
+                    .site(site.handle)
+                    .status('live')
+                    .one()
+                %}
+
+                {% if translatedEntry %}
+                    <link rel="alternate"
+                          hreflang="{{ site.language }}"
+                          href="{{ translatedEntry.url }}">
+                {% endif %}
+
+            {% else %}
+
+                <link rel="alternate"
+                      hreflang="{{ site.language }}"
+                      href="{{ site.baseUrl ~ currentPath }}">
+
+            {% endif %}
+
+        {% endif %}
+
+    {% endif %}
+
+{% endfor %}

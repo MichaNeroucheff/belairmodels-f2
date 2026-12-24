@@ -1,0 +1,16 @@
+{% extends "_layouts/base" %}
+{% block content %}
+
+    {% set sections = entry.contentBlock.all() %}
+
+    <!-- start page title -->
+
+    <!-- end page title -->
+
+    {% for section in sections %}
+        {% include "_embeds/_" ~ section.type.handle ~ ".twig" ignore missing with {
+            block: section
+        } %}
+    {% endfor %}
+
+{% endblock %}

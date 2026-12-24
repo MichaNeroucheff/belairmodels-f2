@@ -1,0 +1,173 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  fb245edb-b5f5-42f9-9aae-63f865b27eb7:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-11-02T09:16:33+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: e52c083b-a289-41e9-b97e-918f59f155b6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-02T09:21:40+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: badge
+            instructions: null
+            label: Badge
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 394e27c6-8d9b-4b0d-b6c6-bfa35577334e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-02T09:21:40+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: heading
+            instructions: null
+            label: Heading
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: be5d78b8-b35d-441c-9246-cad52a6b27fe
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-02T09:21:40+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ce1addef-afe8-4ba7-a396-72306fea5093 # Rich text light
+            handle: body
+            instructions: null
+            label: Body
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 189cde6d-2671-469d-b8ce-5306649233bd
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-02T09:26:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: dbd84542-593a-4a1b-b58c-2e0531b6363a # Left or Right
+            handle: quotePosition
+            instructions: null
+            label: 'Quote position'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 606eb705-f210-48ec-8d7e-cee3a8a78f7c
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-02T09:21:40+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ce1addef-afe8-4ba7-a396-72306fea5093 # Rich text light
+            handle: quoteText
+            instructions: null
+            label: 'Quote Text'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 776e32a1-6dec-4393-bb4f-0fc6c3f06b97
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-02T09:21:40+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: quoteAuthor
+            instructions: null
+            label: 'Quote author'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 34fbe989-8c82-411e-8f62-593366d2d12a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-02T09:42:02+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: quoteSource
+            instructions: null
+            label: 'Quote source'
+            oldFieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b9cba7e9-3830-4bb2-ade8-4e700c1b93a9
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: da7bcc90-b074-48d9-acbc-c37065b93495
+        userCondition: null
+    thumbFieldKey: null
+handle: sectiontextwithquote
+hasTitleField: true
+icon: square-quote
+name: 'Section text with quote'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

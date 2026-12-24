@@ -1,0 +1,27 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 5c97d0c0-2a71-4e49-8dc5-07ae7861cd3a # Footer setup
+handle: footerSetup
+maxAuthors: 1
+minAuthors: 1
+name: 'GLOBAL - Footer setup'
+propagationMethod: all
+siteSettings:
+  13cb326e-26b0-4dd5-9e68-71c5a00a361f: # Belairmodels F2 FR
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+  23d0e6ea-116b-4783-b981-f816d8b3f890: # Belairmodels F2 EN
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+  83df478a-7d0e-445b-846b-86e3894ff9b4: # Belairmodels F2 NL
+    enabledByDefault: true
+    hasUrls: false
+    template: null
+    uriFormat: null
+type: single

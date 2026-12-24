@@ -1,0 +1,71 @@
+{% extends "_layouts/base" %}
+
+{% set image = entry.imageBanner.one() %}
+{% set bannerHeight = entry.bannerHeight ?? 'large' %}
+
+{% block content %}
+
+    {% set page = craft.app.request.getQueryParam('page') ?: 1 %}
+    {% set perPage = 9 %}
+    {% set offset = (page - 1) * perPage %}
+    {% set now = "now"|date('Y-m-d H:i:s', 'Europe/Brussels') %}
+
+    {% set events = craft.entries()
+        .section('events')
+        .where(['>=', 'dateEnd', now])
+        .orderBy('dateStart ASC')
+        .offset(offset)
+        .limit(perPage)
+        .all()
+    %}
+
+    <!-- start section -->
+    <section class="pt-10 ps-10 pe-10 xl-ps-2 xl-pe-2 sm-mx-0">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <ul class="blog-date blog-wrapper grid-loading grid grid-3col xl-grid-3col lg-grid-2col md-grid-2col sm-grid-1col xs-grid-1col gutter-extra-large">
+                        <li class="grid-sizer"></li>
+                        {% for eventItem in events %}
+                        <!-- start blog item -->
+                        <li class="grid-item">
+                            <div class="feature-box border-radius-bottom-10px feature-box-left-icon bg-white box-shadow-extra-large box-shadow-extra-large-hover p-11 last-paragraph-no-margin">
+                                <div class="feature-box-icon">
+                                    <time class="text-center post-date border-radius-3px bg-dark-gray text-white text-uppercase fw-500 d-inline-block">
+                                        {% set startDate = eventItem.dateStart %}
+                                        {% set endDate   = eventItem.dateEnd %}
+                                        <span class="date d-block fs-30 lh-28">
+                                            {{ startDate|date('d', locale=craft.app.language) }}
+                                        </span>
+                                        <span class="month d-block lh-24">
+                                            {{ startDate|date('M', locale=craft.app.language) }}
+                                        </span>
+                                    </time>
+                                </div>
+                                <div class="feature-box-content">
+                                    <a href="{{ eventItem.url }}" class="card-title text-dark-gray text-dark-gray-hover mb-10px fs-18 lh-28 fw-600 d-block">{{ eventItem.heading }}</a>
+                                    <p>{{ eventItem.excerpt }}</p>
+                                </div>
+                            </div>
+                        </li>
+                        <!-- end blog item -->
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="col-12 mt-2 d-flex justify-content-center">
+                    <!-- start pagination -->
+                    {% import "_macros/_pagination.twig" as macros %}
+
+                    {# récupérer infos #}
+                    {% set totalNews = craft.entries().section('events').count() %}
+
+                    {# affichage #}
+                    {{ macros.render(page, perPage, totalNews, craft.app.request.absoluteUrl|split('?').0) }}
+                    <!-- end pagination -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end section -->
+
+{% endblock %}

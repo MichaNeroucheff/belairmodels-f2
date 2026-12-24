@@ -1,0 +1,65 @@
+{# Map padding values to Bootstrap classes #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-toppage pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Inline style for background color if set #}
+{% set bgStyle = block.sectionBgColor is not empty ? 'style="background-color:' ~ block.sectionBgColor ~ ';"' : '' %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+{% if block.features and block.features|length > 1 %}
+<section class="border-color-extra-medium-gray {{ paddingClass }} overflow-hidden" {{ bgStyle|raw }}>
+    <div class="container">
+        <div class="row row-cols-1 row-cols-lg-{{ block.features|length }} row-cols-sm-2 justify-content-center align-items-center" data-anime='{ "el": "childs", "translateX": [-15, 0], "translateY": [15, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 200, "easing": "easeOutQuad" }'>
+            {% for feature in block.features %}
+                {# Définir la couleur de fond selon buttonStyle #}
+                {% set iconSize =
+                    feature.iconSize == 'extraDoubleLarge' ? 'icon-extra-double-large' :
+                    feature.iconSize == 'doubleLarge' ? 'icon-double-large' :
+                    feature.iconSize == 'extraLarge' ? 'icon-extra-large' :
+                    feature.iconSize == 'large' ? 'icon-large' :
+                    feature.iconSize == 'medium' ? 'icon-medium' :
+                    feature.iconSize == 'veryMedium' ? 'icon-very-medium' :
+                    feature.iconSize == 'extraMedium' ? 'icon-extra-medium' :
+                    feature.iconSize == 'small' ? 'icon-small' :
+                    feature.iconSize == 'verySmall' ? 'icon-very-small' :
+                    'icon-medium' %}
+
+                <!-- start features box item -->
+                <div class="col icon-with-text-style-08 md-mb-30px text-center text-sm-start">
+
+                    {% if feature.featureLink %}
+                    <a href="{{ feature.featureLink.url }}"
+                       target="{{ feature.featureLink.target }}"
+                       class="feature-link-hover text-decoration-none">
+                        {% endif %}
+
+                        <div class="feature-box feature-box-left-icon-middle d-inline-flex align-middle">
+                            <div class="feature-box-icon me-10px">
+                                <i class="fa-solid fa-{{ feature.featureIcon }} {{ iconSize }} text-base-color"></i>
+                            </div>
+                            <div class="feature-box-content">
+            <span class="alt-font fw-500 text-dark-gray d-block lh-26">
+                {{ feature.header }}
+            </span>
+                            </div>
+                        </div>
+
+                        {% if feature.featureLink %}
+                    </a>
+                    {% endif %}
+
+                    <p>{{ feature.body }}</p>
+                </div>
+                <!-- end features box item -->
+
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

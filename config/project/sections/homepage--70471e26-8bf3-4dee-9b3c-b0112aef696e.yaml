@@ -1,0 +1,32 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: c6e43379-0fc7-4990-9781-c8d3145aa638 # Homepage
+handle: homepage
+maxAuthors: 1
+minAuthors: 1
+name: Homepage
+previewTargets:
+  -
+    label: 'Page d‘entrée primaire'
+    refresh: '1'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  13cb326e-26b0-4dd5-9e68-71c5a00a361f: # Belairmodels F2 FR
+    enabledByDefault: true
+    hasUrls: true
+    template: homepage/_entry.twig
+    uriFormat: __home__
+  23d0e6ea-116b-4783-b981-f816d8b3f890: # Belairmodels F2 EN
+    enabledByDefault: true
+    hasUrls: true
+    template: homepage/_entry.twig
+    uriFormat: __home__
+  83df478a-7d0e-445b-846b-86e3894ff9b4: # Belairmodels F2 NL
+    enabledByDefault: true
+    hasUrls: true
+    template: homepage/_entry.twig
+    uriFormat: __home__
+type: single

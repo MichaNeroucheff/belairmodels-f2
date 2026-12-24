@@ -1,0 +1,174 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  85bdd8d9-b8e3-480f-9488-77ab0b4c5a71:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-10-04T08:10:11+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 356069a8-6d0a-4d92-9bdc-f654e0fe6318 # Image
+            handle: logo
+            instructions: null
+            label: Logo
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 15353e0a-35e9-425b-966e-f58a58eb9d94
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-04T08:10:11+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ce1addef-afe8-4ba7-a396-72306fea5093 # Rich text light
+            handle: description
+            instructions: null
+            label: Description
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 6c3612a0-7626-46af-b36b-6d83dcc5520a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-04T08:10:11+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: copyright
+            instructions: null
+            label: Copyright
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: fe59c3c0-1df9-47b9-8068-5b41fd6fa097
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 273b55bd-c3e3-4a78-88b6-c59eb72277d0
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-10-04T09:57:30+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f3a74180-c750-4e36-9ebf-064a3b83bac2 # Quick navigation
+            handle: quickNavigation
+            instructions: null
+            label: 'Quick navigation'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 775e89ec-81ca-4c22-9290-e323bafa8c2c
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Quick navigation'
+        uid: 65fb6737-e025-463a-bc08-99e14ffc5115
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-10-04T08:25:43+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: getInTouchHeading
+            instructions: null
+            label: 'Get in touch heading'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4b7db6a1-1b0e-434e-b409-9b7a80497cc5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-04T08:25:43+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ce1addef-afe8-4ba7-a396-72306fea5093 # Rich text light
+            handle: getInTouchBody
+            instructions: null
+            label: 'Get in touch body'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 57d82602-7034-4e5c-b520-f20df2b04905
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-04T08:25:43+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: getInTouchPhone
+            instructions: null
+            label: 'Get in touch phone'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 74157334-c03b-47f1-b12f-c283f883fccd
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-04T08:25:43+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: getInTouchMail
+            instructions: null
+            label: 'Get in touch mail'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2b6c5721-a834-4d2c-ae1d-56b431669621
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'Get in touch'
+        uid: 067b6f26-b759-4ac9-a5d3-c48bacb05107
+        userCondition: null
+    thumbFieldKey: null
+handle: footerSetup
+hasTitleField: false
+icon: null
+name: 'Footer setup'
+showSlugField: true
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

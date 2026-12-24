@@ -1,0 +1,128 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  8ff7626c-6143-46ed-b26b-bb0b9780ae06:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2025-11-11T20:06:54+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: d15a62bd-ff5c-4f89-9cca-935e9b12d82e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-11-11T20:11:04+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 509b8402-fb27-48c8-9a2f-528e0ab8a6a5 # Number of columns
+            handle: numCols
+            instructions: null
+            label: 'Number of columns'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b544e5d0-7da4-4193-b952-03adc91cfbc6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-11-11T20:13:51+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 61d6588c-e4ff-43eb-aae8-b18e17a58669 # Icon cards
+            handle: iconCards
+            instructions: null
+            label: 'Icon Cards'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7937c51c-d090-4a1b-99d7-4a0c9184229d
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 17c11fdf-e93e-49bd-b152-3608d6b9b700
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-11-11T20:11:04+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7a2366d4-5aa7-4bc7-bc8e-e8295330a7a3 # Section padding
+            handle: sectionPadding
+            instructions: null
+            label: 'Section padding'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0379fbd7-9084-40c9-a664-2974a4b15277
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-11-11T20:11:04+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 87b56bd4-39f6-4323-940c-20ca89677382 # Section bg color
+            handle: sectionBgColor
+            instructions: null
+            label: 'Section bg Color'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 6e153eeb-ed8d-416a-9b3a-9d7f005a9208
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'More settings'
+        uid: f7e2d3e5-fc89-479b-a02b-934a29fb4e24
+        userCondition: null
+    thumbFieldKey: null
+handle: sectioniconcards
+hasTitleField: true
+icon: icons
+name: 'Section icon cards'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

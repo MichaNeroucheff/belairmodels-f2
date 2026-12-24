@@ -1,0 +1,71 @@
+{# Map padding values to Bootstrap classes #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-toppage pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Inline style for background color if set #}
+{% set bgStyle = block.sectionBgColor is not empty ? 'style="background-color:' ~ block.sectionBgColor ~ ';"' : '' %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+<section class="{{ paddingClass }}" {{ bgStyle|raw }}>
+    <div class="container">
+        {# Heading (optional) #}
+        {% if block.heading %}
+            <h3 class="alt-font text-dark-gray fw-600 ls-minus-1px mb-2"
+                data-anime='{ "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                {{ block.heading }}
+            </h3>
+        {% endif %}
+
+        {# Optional body text below heading #}
+        {% if block.body %}
+            <div class="row">
+                <div class="col-12">
+                    <div class="rich-text">
+                        {{ block.body|raw }}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="row">
+            <ul class="portfolio-simple portfolio-wrapper grid grid-3col xxl-grid-3col xl-grid-3col lg-grid-3col md-grid-2col sm-grid-2col xs-grid-1col gutter-large text-center">
+                <li class="grid-sizer"></li>
+
+                {# Boucle sur les images du champ (ex: block.images) #}
+                {% for image in block.images.all() %}
+                    {% set thumbnail = image.getUrl('portfolioThumbnail') %}
+                    {% set fullsize = image.getUrl() %}
+
+                    <!-- start portfolio item -->
+                    <li class="grid-item transition-inner-all">
+                        <div class="portfolio-box">
+                            <div class="portfolio-image bg-medium-gray belair-image">
+                                {# Image vignette #}
+                                <img src="{{ thumbnail }}" alt="{{ image.title }}" loading="lazy">
+
+                                <div class="portfolio-hover d-flex justify-content-center flex-column p-35px">
+                                    <div class="portfolio-icon d-flex flex-row justify-content-center align-items-center">
+                                        {# Lien vers image full size (pour popup/lightbox) #}
+                                        <a href="{{ fullsize }}"
+                                           data-group="portfolio-items"
+                                           title="{{ image.title }}"
+                                           class="d-flex flex-column justify-content-center text-dark-gray text-dark-gray-hover rounded-circle bg-white w-55px h-55px box-shadow-large move-bottom-top">
+                                            <i class="feather icon-feather-search fw-600" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <!-- end portfolio item -->
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

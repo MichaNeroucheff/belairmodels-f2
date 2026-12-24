@@ -1,0 +1,15 @@
+columnSuffix: null
+handle: fieldDateRange
+instructions: null
+name: 'Date range'
+searchable: false
+settings:
+  endAfterStart: '1'
+  showEndTime: '1'
+  showStartTime: '1'
+  someAttribute: 'Some Default'
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: studioespresso\daterange\fields\DateRangeField
+warning: null

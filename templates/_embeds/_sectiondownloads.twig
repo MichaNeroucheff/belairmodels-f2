@@ -1,0 +1,80 @@
+{% import "_macros/_buttons.twig" as macros %}
+{# Map padding values to Bootstrap classes #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-toppage pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Inline style for background color if set #}
+{% set bgStyle = block.sectionBgColor is not empty ? 'style="background-color:' ~ block.sectionBgColor ~ ';"' : '' %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+<section class="{{ paddingClass }}" {{ bgStyle|raw }}>
+    <div class="container">
+
+        <!-- 01 / Current reference -->
+        <div class="row mb-6">
+
+            <div class="col-12 mb-3">
+                <div class="d-flex align-items-end justify-content-between">
+                    <div>
+                    {% if block.badge %}
+                        <span class="text-uppercase fs-12 alt-font fw-600 text-base-color">
+                            {{ block.badge }}
+                            </span>
+                    {% endif %}
+                    {% if block.heading %}
+                        <h4 class="alt-font fw-600 text-dark-gray mb-0 mt-1">
+                            {{ block.heading }}
+                        </h4>
+                    </div>
+                    {% endif %}
+                    {% if block.smallDesc %}
+                    <span class="fs-13 text-medium-gray">
+                    {{ block.smallDesc }}
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% for download in block.downloads %}
+
+            <!-- Document 02 -->
+            <div class="row align-items-center py-3 border-bottom border-color-light-gray">
+
+                <div class="col-auto">
+                    <div class="d-flex align-items-center justify-content-center border border-color-light-gray border-radius-6px"
+                         style="width:42px;height:46px;">
+                        <i class="fa-solid fa-{{ download.downloadIcon }} text-medium-gray fs-18"></i>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <span class="fw-600 text-dark-gray">
+                        {{ download.downloadTitle }}
+                    </span>
+                    <span class="fs-13 text-medium-gray ms-1">
+                        {{ download.downloadDesc }}
+                    </span>
+                </div>
+
+                {% if download.downloadLink is not empty %}
+                <div class="col-auto">
+                    <a href="{{ download.downloadLink.url }}" target="{{ download.downloadLink.target }}" class="btn btn-base-color btn-very-small btn-round-edge">
+                        {{ download.downloadLink.label }}
+                    </a>
+                </div>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

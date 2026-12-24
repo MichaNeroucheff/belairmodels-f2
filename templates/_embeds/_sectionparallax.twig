@@ -1,0 +1,32 @@
+{% import "_macros/_buttons.twig" as macros %}
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+<section class="position-relative"
+         data-parallax-background-ratio="0.5"
+        {% if block.image.one() %}
+            {% set image = block.image.one() %}
+        style="background-image: url('{{ image.url('backgroundImage') }}');"
+        {% else %}
+        style="background-image: url('https://placehold.co/1920x1100');"
+        {% endif %}
+>
+    {% if not block.disableOpacity %}
+    <div class="opacity-extra-medium bg-dark-gray"></div>
+    {% endif %}
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-h-500px">
+            <div class="col-12 col-xl-8 col-lg-10 position-relative text-center parallax-scrolling-style-1">
+                {% if block.badge is not empty %}
+                    <span class="fw-500 text-white text-uppercase mb-5px d-inline-block ls-1px">{{ block.badge }}</span>
+                {% endif %}
+                {% if block.heading is not empty %}
+                    <h1 class="text-white mx-auto alt-font fw-500 mb-40px ls-minus-2px">{{ block.heading }}</h1>
+                {% endif %}
+                {# Display buttons if not empty #}
+                {% if block.buttons %}
+                    {{ macros.render(block.buttons, size='large') }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

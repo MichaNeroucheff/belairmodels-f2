@@ -1,0 +1,122 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  55b4dcea-dac6-4061-91a1-1f051f047230:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-11-11T12:56:37+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: f0db21b4-2e19-4920-83b1-319b4d177542
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-11T13:01:19+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: afdfa147-9626-4b8d-a120-b9ed71f06837 # Icon
+            handle: downloadIcon
+            instructions: null
+            label: 'Download icon'
+            oldFieldUid: afdfa147-9626-4b8d-a120-b9ed71f06837 # Icon
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3ea971e8-488a-4857-9b17-f2f1000e69a0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-11T13:01:19+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: downloadTitle
+            instructions: null
+            label: 'Download title'
+            oldFieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0e82d2e3-5371-4447-9481-2da6c386196e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-11T13:01:19+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: downloadDesc
+            instructions: null
+            label: 'Download description'
+            oldFieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9f5aadec-6813-4ee8-be7f-41bd48b97eb8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-11-11T13:01:19+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 723c72b2-12a3-4a8d-aa30-b0e65efeb05e # Link
+            handle: downloadLink
+            instructions: null
+            label: 'Download link'
+            oldFieldUid: 723c72b2-12a3-4a8d-aa30-b0e65efeb05e # Link
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 293c0a5c-6711-459d-9d7f-9d66a06946d8
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: aed66368-de6b-45b1-b861-6c8a17345c42
+        userCondition: null
+    thumbFieldKey: null
+handle: download
+hasTitleField: true
+icon: null
+name: Download
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

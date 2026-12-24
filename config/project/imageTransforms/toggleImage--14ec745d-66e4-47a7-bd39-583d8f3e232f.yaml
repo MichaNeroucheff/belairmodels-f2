@@ -1,0 +1,11 @@
+fill: null
+format: null
+handle: toggleImage
+height: 236
+interlace: none
+mode: crop
+name: 'Toggle image'
+position: center-center
+quality: null
+upscale: true
+width: 237

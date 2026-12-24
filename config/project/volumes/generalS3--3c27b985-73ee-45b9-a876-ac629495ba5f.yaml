@@ -1,0 +1,75 @@
+altTranslationKeyFormat: null
+altTranslationMethod: none
+fieldLayouts:
+  a1afcb58-09ee-4ddd-8f5e-0d0c29407c67:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-10-29T16:11:13+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AssetTitleField
+            uid: a1b3a6f0-0d30-4789-b309-982bdb4fcd51
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            attribute: alt
+            class: null
+            cols: null
+            dateAdded: '2026-10-29T16:13:17+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            instructions: null
+            label: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: true
+            required: false
+            rows: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AltField
+            uid: f027b600-cf73-4c67-aef7-16fbdcf19025
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 47bb07a8-0c48-4bd5-8c8a-0d2eca0988e6
+        userCondition: null
+    thumbFieldKey: null
+fs: generalS3
+handle: generalS3
+name: 'General S3'
+propagationMethod: all
+sortOrder: 2
+subpath: ''
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+transformFs: ''
+transformSubpath: ''

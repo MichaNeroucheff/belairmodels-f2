@@ -1,0 +1,19 @@
+columnSuffix: null
+handle: fieldlatitude
+instructions: null
+name: Latitude
+searchable: false
+settings:
+  decimals: 4
+  defaultValue: null
+  max: 90
+  min: -90
+  prefix: null
+  previewCurrency: null
+  previewFormat: none
+  size: null
+  step: 0.0001
+  suffix: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Number

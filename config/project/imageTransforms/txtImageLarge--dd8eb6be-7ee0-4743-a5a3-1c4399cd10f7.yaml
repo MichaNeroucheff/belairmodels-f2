@@ -1,0 +1,11 @@
+fill: null
+format: null
+handle: txtImageLarge
+height: 600
+interlace: none
+mode: crop
+name: 'Text image large'
+position: center-center
+quality: null
+upscale: true
+width: 750

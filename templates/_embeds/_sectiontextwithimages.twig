@@ -1,0 +1,96 @@
+{% import "_macros/_buttons.twig" as buttonMacros %}
+{% import _self as sectionMacros %}
+
+{# ==================== VARIABLES ==================== #}
+{% set images = block.images.all() %}
+{% set imageOne = images[0] ?? null %}
+{% set imageTwo = images[1] ?? null %}
+
+{# Map padding values to Bootstrap classes #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-toppage pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Inline style for background color if set #}
+{% set bgStyle = block.sectionBgColor is not empty ? 'style="background-color:' ~ block.sectionBgColor ~ ';"' : '' %}
+
+{# Default badge classes #}
+{% set badgeBg = "bg-solitude-blue text-base-color" %}
+{% if block.sectionBgColor == "#eef2fc" %}
+    {% set badgeBg = "bg-base-color text-white" %}
+{% endif %}
+
+{# ==================== TEXT COLUMN MACRO ==================== #}
+{% macro renderTextColumn(block, orderMobile=1, orderDesktop=1, badgeBg) %}
+    <div class="col-xl-5 col-lg-6 col-md-9 md-mb-50px text-center text-lg-start order-{{ orderMobile }} order-lg-{{ orderDesktop }}"
+         data-anime='{ "el": "childs", "translateY": [50, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+
+        {% if block.badge %}
+        <div class="eyebrow">
+            {{ block.badge }}
+        </div>
+        {% endif %}
+
+        {% if block.heading %}
+            <h3 class="alt-font text-dark-gray fw-600 ls-minus-1px mb-20px sm-w-85 xs-w-100 mx-auto">
+                {{ block.heading }}
+            </h3>
+        {% endif %}
+
+        {{ block.body }}
+
+        {# Display buttons if not empty #}
+        {% if block.buttons %}
+            <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2 mt-3">
+                {{ buttonMacros.render(block.buttons, size='small') }}
+            </div>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{# ==================== IMAGE COLUMN MACRO ==================== #}
+{% macro renderImageColumn(imageOne, imageTwo, position='right', orderMobile=2, orderDesktop=2) %}
+    <div class="col-xl-6 col-lg-6 {% if position == 'right' %}offset-xl-1{% endif %} position-relative order-{{ orderMobile }} order-lg-{{ orderDesktop }}">
+        <div class="{% if position == 'right' %}text-end ms-auto{% else %}text-start me-auto{% endif %} {% if not imageTwo %}w-100{% else %}w-80 md-w-75{% endif %}"
+             data-animation-delay="500" data-shadow-animation="true"
+             data-bottom-top="transform: translateY(50px)"
+             data-top-bottom="transform: translateY(-50px)">
+            {% if imageOne %}
+                <img src="{{ imageOne.getUrl('txtImageLarge') }}" alt="{{ imageOne.title }}" class="belair-image">
+            {% else %}
+                <img src="https://placehold.co/750x600" alt="" class="belair-image">
+            {% endif %}
+        </div>
+
+        {% if imageTwo %}
+            <div class="w-60 md-w-50 xs-w-55 overflow-hidden position-absolute {% if position == 'right' %}left-15px{% else %}right-15px{% endif %} bottom-minus-50px"
+                 data-shadow-animation="true" data-animation-delay="500"
+                 data-bottom-top="transform: translateY(-50px)"
+                 data-top-bottom="transform: translateY(50px)">
+                <img src="{{ imageTwo.getUrl('txtImageSmall') }}" alt="{{ imageTwo.title }}" class="belair-image box-shadow-quadruple-large" />
+            </div>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{# ==================== SECTION ==================== #}
+<section class="{{ paddingClass }}" {{ bgStyle|raw }}>
+    <div class="container">
+        <div class="row align-items-center justify-content-center">
+
+            {% if block.leftOrRight == 'right' %}
+                {{ sectionMacros.renderTextColumn(block, 1, 1, badgeBg) }}
+                {{ sectionMacros.renderImageColumn(imageOne, imageTwo, 'right', 2, 2) }}
+            {% elseif block.leftOrRight == 'left' %}
+                {{ sectionMacros.renderImageColumn(imageOne, imageTwo, 'left', 2, 1) }}
+                {{ sectionMacros.renderTextColumn(block, 1, 2, badgeBg) }}
+            {% endif %}
+
+        </div>
+    </div>
+</section>
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

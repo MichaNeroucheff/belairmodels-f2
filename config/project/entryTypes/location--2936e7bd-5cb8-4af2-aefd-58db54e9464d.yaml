@@ -1,0 +1,122 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  3df7df78-d0ae-44cd-86e2-eef17ab25704:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2025-10-04T20:35:30+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: f40eabca-8470-4724-8f14-7b88e6b768a3
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-05-13T16:23:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: heading
+            instructions: null
+            label: Heading
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 42a51b39-b556-4a0e-9e7f-b12e4b947e2a
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-05-13T16:23:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: address
+            instructions: null
+            label: Address
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0d8e0a88-71da-424f-9a5c-a2b38cf8b432
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-05-13T16:12:47+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 22aba894-bad7-4077-bf1c-8672b8db4bff # Latitude
+            handle: latitude
+            instructions: null
+            label: Latitude
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2793af12-9278-4200-bc18-9df83b07ed6e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-05-13T16:23:07+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 14ca4082-e86b-4dac-aa85-7623580b5661 # Longitude
+            handle: longitude
+            instructions: null
+            label: Longitude
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f0fc7597-2b57-4143-b5be-77755f4cec4a
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 8afb6d22-4848-45c2-97fe-863775a5959e
+        userCondition: null
+    thumbFieldKey: null
+handle: location
+hasTitleField: true
+icon: null
+name: Location
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

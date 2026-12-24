@@ -1,0 +1,46 @@
+{# Map padding values to Bootstrap classes #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-toppage pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Inline style for background color if set #}
+{% set bgStyle = block.sectionBgColor is not empty ? 'style="background-color:' ~ block.sectionBgColor ~ ';"' : '' %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+<section class="{{ paddingClass }}" {{ bgStyle|raw }}>
+    <div class="container">
+
+        {# Extract number and ensure it's 2, 3, or 4 #}
+        {% set numCols = block.numCols ? block.numCols|replace({'Columns':''}) : '3' %}
+        {% if numCols not in ['2','3','4'] %}
+            {% set numCols = '3' %}
+        {% endif %}
+
+        <div class="row row-cols-1 row-cols-xl-{{ numCols }} row-cols-lg-{{ numCols }} row-cols-sm-2 justify-content-center appear anime-child anime-complete" data-anime="{ &quot;el&quot;: &quot;childs&quot;, &quot;translateY&quot;: [50, 0], &quot;translateX&quot;: [-30, 0], &quot;opacity&quot;: [0,1], &quot;duration&quot;: 600, &quot;delay&quot;: 0, &quot;staggervalue&quot;: 300, &quot;easing&quot;: &quot;easeOutQuad&quot; }">
+            {% for iconCard in block.iconCards %}
+            <!-- start icon item -->
+            <div class="col icon-with-text-style-09 md-mb-50px" style="" el="childs" staggervalue="300" easing="easeOutQuad">
+                <div class="feature-box">
+                    <div class="feature-box-icon feature-box-icon-rounded dark-hover box-shadow-medium-bottom w-110px h-110px rounded-circle mb-25px">
+                        <i class="fa-solid fa-{{ iconCard.cardIcon }} icon-medium text-base-color"></i>
+                        <div class="feature-box-icon-hover bg-base-color rounded-circle"></div>
+                    </div>
+                    <div class="feature-box-content">
+                        <span class="d-inline-block alt-font fw-500 text-dark-gray mb-5px fs-18">{{ iconCard.heading }}</span>
+                        {# Display body only if not empty #}
+                        {% if iconCard.body is not empty %}
+                            {{ iconCard.body }}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <!-- end icon item -->
+            {% endfor %}
+        </div>
+    </div>
+</section>
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

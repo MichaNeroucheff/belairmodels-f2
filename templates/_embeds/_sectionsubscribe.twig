@@ -1,0 +1,84 @@
+{% set placeholder = "https://placehold.co/1920x1100" %}
+{% set image = block.image is defined ? block.image.one() : null %}
+{% set bgUrl = image ? image.getUrl('backgroundImage') : placeholder %}
+{% set btLabel = block.buttonLabel | default('Subscribe now!') %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+<section class="fix-background lg-no-parallax" style="background-image: url({{ bgUrl }});">
+    <div class="opacity-light bg-dark-slate-blue"></div>
+    <div class="container position-relative">
+        <div class="row justify-content-end">
+            <!-- start subscribe item -->
+            <div class="col-12 col-xl-6 col-lg-8 col-md-10 newsletter-style-05">
+                <div class="bg-white p-15 xl-p-12 text-center belair-block box-shadow-extra-large">
+                    {% if block.badge is not empty %}
+                        <span class="d-inline-block alt-font fw-600 text-uppercase text-base-color mb-10px">{{ block.badge }}</span>
+                    {% endif %}
+                    {% if block.heading is not empty %}
+                        <h3 class="alt-font text-dark-gray fw-600 ls-minus-1px mb-1">{{ block.heading }}</h3>
+                    {% endif %}
+                    {% if block.body is not empty %}
+                        <p class="alt-font fs-16">{{ block.body|raw }}</p>
+                    {% endif %}
+
+                    <form class="newsletter-form position-relative pt-5" data-list-id="{{ block.idList }}">
+                        {{ csrfInput() }}
+                        <input class="w-100 form-control mb-25px" type="email" name="email" placeholder="Enter your email address" required />
+                        <button class="btn btn-large btn-dark-gray btn-box-shadow w-100" type="submit">{{btLabel}}</button>
+                        <div class="form-results mt-10px lh-normal pt-10px pb-10px ps-15px pe-15px fs-16 w-100 text-center position-absolute z-index-1 d-none"></div>
+                    </form>
+                </div>
+            </div>
+            <!-- end subscribe item -->
+        </div>
+    </div>
+</section>
+
+{# --- JS : Event delegation pour newsletter --- #}
+<script defer>
+    document.body.addEventListener("submit", async function(e) {
+        // On ne s'occupe que des formulaires avec la classe "newsletter-form"
+        if (!e.target.classList.contains("newsletter-form")) return;
+        e.preventDefault(); // Empêche l'envoi normal du formulaire
+
+        const form = e.target;
+        const result = form.querySelector(".form-results");
+
+        // Affichage du message "en cours"
+        result.classList.remove("d-none");
+        result.textContent = "Envoi en cours...";
+        result.style.backgroundColor = "#f0f0f0";
+
+        // Récupère les données du formulaire
+        const formData = new FormData(form);
+        formData.append("listId", form.dataset.listId);
+        formData.append("CRAFT_CSRF_TOKEN", form.querySelector('[name="CRAFT_CSRF_TOKEN"]').value);
+
+        try {
+            // Envoi POST vers le controller Craft
+            const response = await fetch("/actions/newsletter/newsletter/subscribe", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Succès
+                result.textContent = "Merci ! Vous êtes bien inscrit à la newsletter.";
+                result.style.backgroundColor = "#d1f7c4";
+                form.reset();
+            } else {
+                // Erreur côté serveur
+                result.textContent = (data.message || "Une erreur est survenue, veuillez réessayer.");
+                result.style.backgroundColor = "#f7c4c4";
+            }
+        } catch (error) {
+            // Erreur réseau ou fetch
+            result.textContent = "Erreur réseau. Réessayez plus tard.";
+            result.style.backgroundColor = "#f7c4c4";
+        }
+    });
+</script>
+
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

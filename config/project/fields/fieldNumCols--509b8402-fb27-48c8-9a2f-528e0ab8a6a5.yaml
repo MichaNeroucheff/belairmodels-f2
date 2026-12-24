@@ -1,0 +1,54 @@
+columnSuffix: null
+handle: fieldNumCols
+instructions: null
+name: 'Number of columns'
+searchable: false
+settings:
+  customOptions: false
+  iconsOnly: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - '2 columns'
+        -
+          - value
+          - 2Columns
+        -
+          - icon
+          - grid-2
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - '3 columns'
+        -
+          - value
+          - 3Columns
+        -
+          - icon
+          - grid
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - '4 columns'
+        -
+          - value
+          - 4Columns
+        -
+          - icon
+          - grid-4
+        -
+          - default
+          - ''
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\ButtonGroup

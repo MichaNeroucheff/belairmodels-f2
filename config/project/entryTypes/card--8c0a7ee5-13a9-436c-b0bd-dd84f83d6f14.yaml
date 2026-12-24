@@ -1,0 +1,173 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  c273bd46-0332-4f2f-819a-ec7d23c4bdbf:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2025-10-03T07:40:16+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: f6242bd1-6b99-43f2-9057-06c937edf1fb
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T07:46:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 356069a8-6d0a-4d92-9bdc-f654e0fe6318 # Image
+            handle: image
+            instructions: null
+            label: Image
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2a727eaf-9e07-4d22-b7eb-de1b1241dec7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T07:46:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: badge
+            instructions: null
+            label: Badge
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5dc90715-373e-42d2-95d6-d06f5a519198
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T07:46:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: heading
+            instructions: null
+            label: Heading
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 35363283-8dde-43b5-b968-270208a516eb
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T07:46:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ce1addef-afe8-4ba7-a396-72306fea5093 # Rich text light
+            handle: body
+            instructions: null
+            label: Body
+            oldFieldUid: ce1addef-afe8-4ba7-a396-72306fea5093 # Rich text light
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a0aec618-56c0-4d1d-9c5e-e6d9ceb4198e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T07:46:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 286513d5-74d7-4418-87e4-3e82e9c0c3d0 # Align
+            handle: align
+            instructions: null
+            label: Align
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4630fca5-fbe9-48aa-92f2-3c58bf2395fe
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T08:42:56+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 723c72b2-12a3-4a8d-aa30-b0e65efeb05e # Link
+            handle: cardLink
+            instructions: null
+            label: Link
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 176774eb-8bce-4d7a-aec2-7f65db4eb42e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-03T07:46:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e6b35cfa-03bb-46a5-82df-30174920970d # Buttons
+            handle: buttons
+            instructions: null
+            label: Buttons
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 313d0c75-38e2-4d34-b6d1-c58a86ec286c
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 59c26d8c-406e-4984-b060-0a441f356e3f
+        userCondition: null
+    thumbFieldKey: null
+handle: card
+hasTitleField: true
+icon: null
+name: Card
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

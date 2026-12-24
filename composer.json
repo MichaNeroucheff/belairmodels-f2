@@ -1,0 +1,40 @@
+{
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "require": {
+    "craftcms/ckeditor": "^5.11.2",
+    "craftcms/cms": "^5.12.6",
+    "ether/seo": "^5.0.0",
+    "solspace/craft-freeform": "^5.19.4",
+    "studioespresso/craft-date-range": "^5.1.0",
+    "vaersaagod/dospaces": "^3.2.1",
+    "verbb/knock-knock": "^3.1.0",
+    "vlucas/phpdotenv": "^5.4.0",
+    "wrav/oembed": "^3.2.4"
+  },
+  "require-dev": {
+    "craftcms/generator": "^2.0.0",
+    "yiisoft/yii2-shell": "^2.0.3"
+  },
+  "config": {
+    "allow-plugins": {
+      "craftcms/plugin-installer": true,
+      "php-http/discovery": true,
+      "yiisoft/yii2-composer": true
+    },
+    "sort-packages": true,
+    "optimize-autoloader": true
+  },
+  "scripts": {
+    "post-root-package-install": [
+      "@php -r \"file_exists('.env') || copy('.env.example.dev', '.env');\""
+    ]
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://composer.craftcms.com",
+      "canonical": false
+    }
+  ]
+}

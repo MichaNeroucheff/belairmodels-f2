@@ -1,0 +1,41 @@
+{% import "_macros/_buttons.twig" as macros %}
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+{% set placeholder = "https://placehold.co/1920x1100" %}
+{% set image = block.image is defined ? block.image.one() : null %}
+
+{% if image %}
+    {% set bgUrl = image.getUrl('backgroundImage') %}
+{% else %}
+    {% set bgUrl = placeholder %}
+{% endif %}
+
+<section data-parallax-background-ratio="0.5" style="background-image: url('{{ bgUrl }}');">
+    <div class="opacity-medium bg-slate-blue"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center justify-content-center">
+            <!-- start footer column -->
+            <div class="col-xl-6 text-center text-xl-start lg-mb-30px">
+                {# Heading (optional) #}
+                {% if block.heading %}
+                    <h3 class="text-white mb-5px fw-500 ls-minus-1px">{{ block.heading }}</h3>
+                {% endif %}
+
+                {# Body (optional) #}
+                {% if block.body %}
+                    <span class="fs-19 widget-text opacity-5 fw-300">{{ block.body }}</span>
+                {% endif %}
+            </div>
+            <!-- end footer column -->
+
+            <!-- start footer column -->
+            <div class="col-xl-6 text-center text-xl-end">
+                {# Display buttons if not empty #}
+                {% if block.buttons %}
+                    {{ macros.render(block.buttons, size='large') }}
+                {% endif %}
+            </div>
+            <!-- end footer column -->
+        </div>
+    </div>
+</section>
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->

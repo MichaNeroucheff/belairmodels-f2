@@ -1,0 +1,140 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  a0da5cb4-4560-4ace-b875-07ed6aa631a3:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2025-10-05T16:58:36+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 356069a8-6d0a-4d92-9bdc-f654e0fe6318 # Image
+            handle: defaultLogo
+            instructions: null
+            label: 'Default logo'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1f4b4487-a491-4c2b-ad79-ca2dcf0ff72f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-05T16:58:36+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 356069a8-6d0a-4d92-9bdc-f654e0fe6318 # Image
+            handle: altLogo
+            instructions: null
+            label: 'Alternative logo'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e241747f-ecb9-42f5-b8a8-66b804e37b51
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-05T16:58:36+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 356069a8-6d0a-4d92-9bdc-f654e0fe6318 # Image
+            handle: mobileLogo
+            instructions: null
+            label: 'Mobile logo'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: df533a4d-85e6-4368-bcbf-7981249cfedb
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-05T16:58:36+00:00'
+            elementCondition: null
+            type: craft\fieldlayoutelements\LineBreak
+            uid: dc6b8300-cf84-4834-ba3a-ae20e54118b6
+            userCondition: null
+          -
+            dateAdded: '2025-10-05T16:58:36+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 356069a8-6d0a-4d92-9bdc-f654e0fe6318 # Image
+            handle: favico
+            instructions: null
+            label: Favico
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d2b5e142-52ed-427e-b6ee-222270cc37c6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-05T20:49:43+00:00'
+            elementCondition: null
+            type: craft\fieldlayoutelements\LineBreak
+            uid: e7690e73-6977-4659-b6ea-d0252d5f0560
+            userCondition: null
+          -
+            dateAdded: '2025-10-05T20:49:43+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2e20e35c-1c65-48d3-aa0c-0af9a4286c4d # Plain text
+            handle: stickyWarpText
+            instructions: null
+            label: 'Sticky wrap text'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 18a8e546-5cd5-4206-9f73-4a36d37b33e8
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2025-10-05T20:49:43+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 723c72b2-12a3-4a8d-aa30-b0e65efeb05e # Link
+            handle: stickyWarpLink
+            instructions: null
+            label: 'Sticky wrap link'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: bfe70b37-6249-4604-83c2-37140d524ad6
+            userCondition: null
+            warning: null
+            width: 100
+        name: Settings
+        uid: f1ec605f-c9fc-4b24-848b-d74b06b1532e
+        userCondition: null
+    thumbFieldKey: null
+handle: websiteSetting
+hasTitleField: false
+icon: null
+name: 'Website setting'
+showSlugField: true
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

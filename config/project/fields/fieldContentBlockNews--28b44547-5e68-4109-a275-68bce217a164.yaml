@@ -1,0 +1,215 @@
+columnSuffix: null
+handle: fieldContentBlockNews
+instructions: null
+name: 'Content Block News'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 521d6859-5c38-4800-90d3-228e0b9a6d94 # Section page title
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - ed8750a5-5ccd-4d44-8fda-b501efb35246 # Section features
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - bea84a84-3616-475b-a5c8-9ddc8afe49ed # Section simple text
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 5242ae32-e4fe-43ca-9c80-588d28f398ac # Section text with images
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 2a86ffc0-e569-4be9-8c66-57be5762303b # Section latest news
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 7a53bd24-1714-4eef-aa51-751ad445866e # Section cards
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - cdd9c98a-0580-4a5e-9486-3ae246b45aac # Section toggles
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 18f9cf08-107b-4e12-bd83-4093bb0f756b # Section toggles with text
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - c73712f8-df35-4a67-b6d8-22ab9c6eaf11 # Section toggles with image
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 06971284-4310-4639-8d57-b1f126237017 # Section embed
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - f66b4a11-28cb-47a6-a79a-25bf23ed8d51 # Section double embed
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 8e6d0a8d-16de-4078-bf3b-fcd89d29bd11 # Section map
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - cd6ba8f0-0321-4cc6-8d09-88fb451f6843 # Section portfolio
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 2bd81397-8c6b-4ecc-8df9-ab3d516ad4c3 # Section call to action
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 9cd18a3b-1d3a-4663-924b-78c5371d8429
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 36a56c55-0b57-4417-a98e-a8713c223cb3
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - af6711aa-145f-40f6-b172-e2b51ee25ef5 # Section heros
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - b4335bcc-4fcf-4832-9656-774bdb822d73 # Section small call to action
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 22d2a3db-4be4-488e-bb9e-c93d2b55a99a # Section icon cards
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 74e89fbe-d733-4eaf-9856-3bc7093bf291 # Section parallax
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 882e2120-6717-459a-ab19-0d400bf9750b # Section fancy text boxes
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - ec6291c1-855b-4e3d-aa0e-47cc3d791b87 # Section text with quote
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - e299fbe0-ee4a-4ecc-a886-4720b59a9a94 # Section downloads
+        -
+          - group
+          - General
+    -
+      __assoc__:
+        -
+          - uid
+          - 82533bd6-deaa-4680-b47e-a0cac19d3b2e # Section table
+        -
+          - group
+          - General
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: 50
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: cards
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

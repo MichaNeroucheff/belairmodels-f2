@@ -1,0 +1,58 @@
+{# Map padding values to Bootstrap classes #}
+{% set paddingClass =
+    block.sectionPadding == 'noPadding' ? 'pt-0 pb-0' :
+    (block.sectionPadding == 'largePadding' ? 'pt-5 pb-4' :
+    (block.sectionPadding == 'topPage' ? 'pt-toppage pb-2' :
+    (block.sectionPadding == 'bottomPage' ? 'pt-0 pb-2' :
+    'pt-3 pb-2')))
+%}
+
+{# Inline style for background color if set #}
+{% set bgStyle = block.sectionBgColor is not empty ? 'style="background-color:' ~ block.sectionBgColor ~ ';"' : '' %}
+
+{% set selectedForm = block.freeForm %}
+
+<!-- start section -- {{ block.type.handle }} -- {{ block.title }} -->
+<section id="down-section" class="overflow-hidden {{ paddingClass }}" {{ bgStyle|raw }}>
+    <div class="container">
+        <div class="row justify-content-center">
+
+            {# --- Left column: Heading and Contact Form (2/3) --- #}
+            <div class="col-lg-7 mb-30px mb-lg-0"
+                 data-anime='{ "translateX": [-15, 0], "opacity": [0,1], "duration": 600, "delay": 100, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                <div class="pe-lg-5">
+                    <h4 class="alt-font fw-600 text-dark-gray mb-2">
+                        {{ block.heading }}
+                    </h4>
+
+                    {% if block.intro is not empty %}
+                        <div class="text-medium-gray mb-30px">
+                            {{ block.intro|nl2br }}
+                        </div>
+                    {% endif %}
+
+                    <div class="contact-form-style-01">
+                        {% if selectedForm %}
+                            <div class="freeform-form-container">
+                                {{ craft.freeform.form(selectedForm.handle).render() }}
+                            </div>
+                        {% else %}
+                            <p>Aucun formulaire sélectionné.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {# --- Right column: Contact Info (1/3) --- #}
+            <div class="col-lg-5 ps-3 pe-3 ps-lg-0"
+                 data-anime='{ "translateX": [15, 0], "opacity": [0,1], "duration": 600, "delay": 300, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                <div class="bg-white p-10 lg-p-8 h-100 shadow contact-info-content belair-block">
+                    {{ block.contactInfo }}
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- end section -- {{ block.type.handle }} -- {{ block.title }} -->
